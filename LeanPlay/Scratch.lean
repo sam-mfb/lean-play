@@ -3,7 +3,6 @@ def n : Nat := 0
 
 def b1 : Bool := true
 def b2 : Bool := false
-
 def p : Nat × Bool := (1,false)
 
 /- Check -/
@@ -29,4 +28,16 @@ def nprod := Nat × Nat
 def l : nprod := (3, 3)
 
 #check List Type 
+
+/- Dependent Types -/
+
+variable (α : Type)
+variable (β : α → Type)
+
+#check fun (a : α) => β a
+
+
+def depF := fun (a : α) => β a
+
+#check depF Nat
 
