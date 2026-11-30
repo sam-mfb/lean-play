@@ -46,4 +46,16 @@ example (p q r) : p ∨ (q ∨ r) ↔ (p ∨ q) ∨ r :=
 
 -- Other constructive properties
 
-example (p q r: Prop) : p → q → r ↔ p ∧ q → r := sorry
+example (p q r: Prop) : (p → (q → r)) ↔ (p ∧ q → r) := 
+  Iff.intro
+  (fun hpqr: p → (q → r) => (fun hpq: (p ∧ q) => 
+    have hqr := hpqr hpq.left
+    show r from hqr hpq.right
+  ))
+  (fun hpqr: (p ∧ q → r) => (
+    fun hp:p => (fun hq:q => hpqr ⟨hp,hq⟩)
+  )
+  )
+
+
+
