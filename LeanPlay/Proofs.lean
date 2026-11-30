@@ -57,5 +57,19 @@ example (p q r: Prop) : (p → (q → r)) ↔ (p ∧ q → r) :=
   )
   )
 
+example : ((p ∨ q) → r) ↔ ((p → r) ∧ (q → r)) :=
+  Iff.intro
+  (fun hpqr: (p ∨ q) → r => And.intro 
+    (fun hp: p => hpqr (Or.inl hp ) )
+    (fun hq: q => hpqr (Or.inr hq ) )
+  )
+  (fun hprqr: ((p → r) ∧ (q → r)) => 
+    (fun hpq: ((p ∨ q)) => hpq.elim
+    (fun hp:p => hprqr.left hp)
+    (fun hq:q => hprqr.right hq)
+    )
+    )
+    
+
 
 
