@@ -146,15 +146,34 @@ example (p r s: Prop) : (p → r ∨ s) → ((p → r) ∨ (p → s)) :=
 example (p q: Prop) : ¬(p ∧ q) → ¬p ∨ ¬q :=
   (fun hnpq: ¬(p ∧ q) =>
     (em p).elim
-    (fun hp: p => 
-      (em q).elim
-      (fun hq: q => 
-        have hpnq := And.intro hp hq
-        have hnq := (fun _hq:q => hnpq hpnq)
-        Or.inr hnq
-      )
-      (fun hnq: ¬q => Or.inr hnq) 
+    (fun hp: p =>
+      Or.inr (fun hq: q => hnpq (And.intro hp hq))
     )
     (fun hnp: ¬p => Or.inl hnp)
+  )
+
+example (p q: Prop) : ¬(p → q) → p ∧ ¬q :=
+  (fun hnpq : ¬(p → q) =>
+    (em p).elim
+    (fun hp: p => 
+      suffices hnq: ¬q from And.intro hp hnq
+      (fun hq:q => hnpq (fun _:p=>hq) ) )
+    (fun hnp: ¬p => 
+      have hpq:p → q := (fun hp:p => absurd hp hnp )
+      absurd hpq hnpq
+    )
+  )
+
+-- constructive only version
+
+example : ¬(p → q) → ¬¬p ∧ ¬q :=
+  (fun hnpq: ¬(p → q) =>
+    have hnnp:¬¬p := (fun hnp: ¬p => 
+      have hpq: p → q := (fun hp:p => absurd hp hnp )
+      hnpq hpq
+    )
+    have hnq:¬q := (fun hq:q => 
+      hnpq (fun _hp:p => hq))
+    ⟨ hnnp, hnq ⟩ 
   )
 
