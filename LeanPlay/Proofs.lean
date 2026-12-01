@@ -6,83 +6,83 @@ example (p q: Prop) : p ∧ q ↔ q ∧ p :=
   Iff.intro
     (fun h: p ∧ q =>
       And.intro (h.right) (h.left)
-      )
+    )
     (fun h: q ∧ p =>
       ⟨ (h.right), (h.left) ⟩
-      )
+    )
 
 
 example : ∀ (p q: Prop), (p ∨ q ↔ q ∨ p) := 
   fun p q => 
-  Iff.intro
-  (fun h: p ∨ q => h.elim (fun hp:p=>Or.inr hp) (fun hq:q=>Or.inl hq))
-  (fun h: q ∨ p => h.elim (fun hq:q=> Or.inr hq) (fun hp:p=>Or.inl hp))
+    Iff.intro
+      (fun h: p ∨ q => h.elim (fun hp:p=>Or.inr hp) (fun hq:q=>Or.inl hq))
+      (fun h: q ∨ p => h.elim (fun hq:q=> Or.inr hq) (fun hp:p=>Or.inl hp))
 
 -- Associativity
 
 example (p q r: Prop) : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) :=
   Iff.intro 
-  (fun h:(p ∧ q) ∧ r =>
-    ⟨ h.left.left, ⟨ h.left.right, h.right ⟩ ⟩ )
-  (fun h: p ∧ (q ∧ r) =>
-  ⟨ ⟨ h.left, h.right.left ⟩, h.right.right ⟩ )
+    (fun h:(p ∧ q) ∧ r =>
+      ⟨ h.left.left, ⟨ h.left.right, h.right ⟩ ⟩ )
+    (fun h: p ∧ (q ∧ r) =>
+      ⟨ ⟨ h.left, h.right.left ⟩, h.right.right ⟩ )
 
 example (p q r) : p ∨ (q ∨ r) ↔ (p ∨ q) ∨ r :=
   Iff.intro
-  (fun h: p ∨ (q ∨ r) =>
-    h.elim 
-    (fun hp:p => Or.inl (Or.inl hp))
-    (fun hqr: q ∨ r => hqr.elim
-      (fun hq:q => Or.inl (Or.inr hq))
-      (fun hr:r => Or.inr hr)
-      )
-      )
-   (fun h: (p ∨ q) ∨ r =>
-     h.elim
-     (fun hpq: p ∨ q => hpq.elim
-       (fun hp: p => Or.inl hp)
-       (fun hq: q => Or.inr (Or.inl hq) ) 
-       )
-     (fun hr: r => Or.inr (Or.inr hr) )
-     )
+    (fun h: p ∨ (q ∨ r) =>
+      h.elim 
+        (fun hp:p => Or.inl (Or.inl hp))
+        (fun hqr: q ∨ r => hqr.elim
+          (fun hq:q => Or.inl (Or.inr hq))
+          (fun hr:r => Or.inr hr)
+        )
+    )
+    (fun h: (p ∨ q) ∨ r =>
+      h.elim
+        (fun hpq: p ∨ q => hpq.elim
+          (fun hp: p => Or.inl hp)
+          (fun hq: q => Or.inr (Or.inl hq) ) 
+        )
+        (fun hr: r => Or.inr (Or.inr hr) )
+    )
 
 -- Other constructive properties
 
 example (p q r: Prop) : (p → (q → r)) ↔ (p ∧ q → r) := 
   Iff.intro
-  (fun hpqr: p → (q → r) => (fun hpq: (p ∧ q) => 
-    have hqr := hpqr hpq.left
-    show r from hqr hpq.right
-  ))
-  (fun hpqr: (p ∧ q → r) => (
-    fun hp:p => (fun hq:q => hpqr ⟨hp,hq⟩)
-  )
-  )
+    (fun hpqr: p → (q → r) => (fun hpq: (p ∧ q) => 
+      have hqr := hpqr hpq.left
+      show r from hqr hpq.right
+    ))
+    (fun hpqr: (p ∧ q → r) => (
+      fun hp:p => (fun hq:q => hpqr ⟨hp,hq⟩)
+    )
+    )
 
 example : ((p ∨ q) → r) ↔ ((p → r) ∧ (q → r)) :=
   Iff.intro
-  (fun hpqr: (p ∨ q) → r => And.intro 
-    (fun hp: p => hpqr (Or.inl hp ) )
-    (fun hq: q => hpqr (Or.inr hq ) )
-  )
-  (fun hprqr: ((p → r) ∧ (q → r)) => 
-    (fun hpq: ((p ∨ q)) => hpq.elim
-    (fun hp:p => hprqr.left hp)
-    (fun hq:q => hprqr.right hq)
+    (fun hpqr: (p ∨ q) → r => And.intro 
+      (fun hp: p => hpqr (Or.inl hp ) )
+      (fun hq: q => hpqr (Or.inr hq ) )
     )
+    (fun hprqr: ((p → r) ∧ (q → r)) => 
+      (fun hpq: ((p ∨ q)) => hpq.elim
+        (fun hp:p => hprqr.left hp)
+        (fun hq:q => hprqr.right hq)
+      )
     )
-    
+
 
 example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := 
   Iff.intro
-  (fun hnpq: ¬(p ∨ q) =>
-    (⟨(fun hp:p=>hnpq (Or.inl hp)),(fun hq:q=>hnpq (Or.inr hq)) ⟩: ¬p ∧ ¬q))
-   (fun hnpnq: ¬p ∧ ¬q =>
-     (fun hpq: (p ∨ q) => 
-     hpq.elim 
-     (fun hp:p=>hnpnq.left hp) 
-     (fun hq:q=>hnpnq.right hq))
-   )
+    (fun hnpq: ¬(p ∨ q) =>
+      (⟨(fun hp:p=>hnpq (Or.inl hp)),(fun hq:q=>hnpq (Or.inr hq)) ⟩: ¬p ∧ ¬q))
+    (fun hnpnq: ¬p ∧ ¬q =>
+      (fun hpq: (p ∨ q) => 
+        hpq.elim 
+          (fun hp:p=>hnpnq.left hp) 
+          (fun hq:q=>hnpnq.right hq))
+    )
 
 example (p q: Prop) : ¬p ∨ ¬q → ¬(p ∧ q) :=
   (fun hnpnq => (fun hpq => hnpnq.elim (· hpq.left ) (· hpq.right )))
@@ -99,20 +99,20 @@ example (p q: Prop) : ¬p → (p → q) :=
 example (p q: Prop) : ¬p ∨ q → (p → q) :=
   (fun hnpq: ¬p ∨ q => (fun hp:p => 
     hnpq.elim
-    (fun hnp:¬p => (absurd hp hnp))
-    (fun hnq:q => hnq)
-    )
-    )
+      (fun hnp:¬p => (absurd hp hnp))
+      (fun hnq:q => hnq)
+  )
+  )
 
 example (p:Prop) : p ∨ False ↔ p :=
   Iff.intro 
-  (fun hpf: p ∨ False => hpf.elim (·) (False.elim))
-  (fun hp: p => Or.inl hp)
+    (fun hpf: p ∨ False => hpf.elim (·) (False.elim))
+    (fun hp: p => Or.inl hp)
 
 example (p: Prop) : p ∧ False ↔ False :=
   Iff.intro
-  (fun hpf: p ∧ False => hpf.right)
-  (fun hf: False => hf.elim)
+    (fun hpf: p ∧ False => hpf.right)
+    (fun hf: False => hf.elim)
 
 example (p: Prop): ¬(p ↔ ¬p) :=
   (fun hiffp => 
@@ -123,22 +123,38 @@ example (p: Prop): ¬(p ↔ ¬p) :=
 example : (p → q) → (¬q → ¬p) := 
   (fun hpq: p → q => (fun hnq: ¬q =>
     (fun hp:p => hnq (hpq hp) )
-    ) 
-    )
+  ) 
+  )
 
 -- Classical logic
 
 example (p r s: Prop) : (p → r ∨ s) → ((p → r) ∨ (p → s)) := 
   (fun hprs: p → r ∨ s =>
-      have hrnr := em r      
-      hrnr.elim
+    have hrnr := em r      
+    hrnr.elim
       (fun hr:r => Or.inl (fun _hp:p => hr))
       (fun hnr:¬r => Or.inr (fun hp:p =>
         have hrs: r ∨ s := hprs hp
         show s from
-        hrs.elim 
-        (fun hr:r => absurd hr hnr)
-        (fun hs:s => hs)
-        )
-        )
-        )
+          hrs.elim 
+            (fun hr:r => absurd hr hnr)
+            (fun hs:s => hs)
+      )
+      )
+  )
+
+example (p q: Prop) : ¬(p ∧ q) → ¬p ∨ ¬q :=
+  (fun hnpq: ¬(p ∧ q) =>
+    (em p).elim
+    (fun hp: p => 
+      (em q).elim
+      (fun hq: q => 
+        have hpnq := And.intro hp hq
+        have hnq := (fun _hq:q => hnpq hpnq)
+        Or.inr hnq
+      )
+      (fun hnq: ¬q => Or.inr hnq) 
+    )
+    (fun hnp: ¬p => Or.inl hnp)
+  )
+
