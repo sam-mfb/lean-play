@@ -147,9 +147,10 @@ for them to say):
 
 - `¬(p → q) → p ∧ ¬q`: proved by splitting on `em p`. In the `¬p` branch they
   build `p → q` via `absurd` and contradict `hnpq`; it felt awkward to them, and
-  was explained as a proof about an impossible branch. Posed as a challenge
-  (no hints given): the first branch can be restructured. (The `¬q` part does
-  not use `hp`, so it can be built outside the split; only `p` needs `em`.)
+  was explained as a proof about an impossible branch. Follow-up challenge:
+  restructure the first branch. User asked for hints, then for the answer:
+  build `hnq` at top level (it uses only `hnpq`), and use `em` only to get `p`.
+  Lesson: the shape shows `¬q` is constructive; only `p` (from `¬¬p`) is classical.
 
 Intuition that took work: why `p → q` holds when `p` is false. What landed:
 "every proof of `p` gives a proof of `q`, because any proof of `p` would already
