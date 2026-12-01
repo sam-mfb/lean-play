@@ -1,3 +1,5 @@
+open Classical
+
 -- Commutativity
 
 example (p q: Prop) : p ∧ q ↔ q ∧ p := 
@@ -118,3 +120,25 @@ example (p: Prop): ¬(p ↔ ¬p) :=
     hnp (hiffp.mpr hnp)
   )
 
+example : (p → q) → (¬q → ¬p) := 
+  (fun hpq: p → q => (fun hnq: ¬q =>
+    (fun hp:p => hnq (hpq hp) )
+    ) 
+    )
+
+-- Classical logic
+
+example (p r s: Prop) : (p → r ∨ s) → ((p → r) ∨ (p → s)) := 
+  (fun hprs: p → r ∨ s =>
+      have hrnr := em r      
+      hrnr.elim
+      (fun hr:r => Or.inl (fun _hp:p => hr))
+      (fun hnr:¬r => Or.inr (fun hp:p =>
+        have hrs: r ∨ s := hprs hp
+        show s from
+        hrs.elim 
+        (fun hr:r => absurd hr hnr)
+        (fun hs:s => hs)
+        )
+        )
+        )
