@@ -87,4 +87,34 @@ example (p q: Prop) : ¬p ∨ ¬q → ¬(p ∧ q) :=
 
 example : ¬(p ∧ ¬p) := (fun hpnp => hpnp.right hpnp.left)
 
+example (p q: Prop) : p ∧ ¬q → ¬(p → q) := 
+  (fun hpnq: p ∧ ¬q => (fun hpq: p → q => hpnq.right (hpq hpnq.left)) )
+
+
+example (p q: Prop) : ¬p → (p → q) := 
+  (fun hnp: ¬p => (fun hp:p => (absurd hp hnp)) )
+
+example (p q: Prop) : ¬p ∨ q → (p → q) :=
+  (fun hnpq: ¬p ∨ q => (fun hp:p => 
+    hnpq.elim
+    (fun hnp:¬p => (absurd hp hnp))
+    (fun hnq:q => hnq)
+    )
+    )
+
+example (p:Prop) : p ∨ False ↔ p :=
+  Iff.intro 
+  (fun hpf: p ∨ False => hpf.elim (·) (False.elim))
+  (fun hp: p => Or.inl hp)
+
+example (p: Prop) : p ∧ False ↔ False :=
+  Iff.intro
+  (fun hpf: p ∧ False => hpf.right)
+  (fun hf: False => hf.elim)
+
+example (p: Prop): ¬(p ↔ ¬p) :=
+  (fun hiffp => 
+    have hnp:¬p := (fun hp:p => hiffp.mp hp hp)
+    hnp (hiffp.mpr hnp)
+  )
 
