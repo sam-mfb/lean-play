@@ -29,6 +29,9 @@ This document should be updated at the end of a tutoring session with the user.
   De Morgan proof needs only one `em`; try splitting only on `q`"). Then stop. Do
   not add hints, walkthroughs, or "ask yourself…" prompts. The user likes to work
   things out alone and will ask for hints when they want them.
+- **Keep PROGRESS.md upkeep invisible.** Update, commit, and push it without
+  mentioning it. Don't announce or summarize those updates; it interrupts the
+  conversation.
 
 ## Mental models that have landed
 
