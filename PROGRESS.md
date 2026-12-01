@@ -22,6 +22,13 @@ This document should be updated at the end of a tutoring session with the user.
 - **Prose over heavy formatting**; short code blocks with `#check` output are useful.
 - When they're setting up an exercise, give the skeleton with `sorry`s rather than
   the full solution unless they ask.
+- **Don't choose what comes next.** Do not proactively suggest the next exercise
+  or topic. Wait for the user to say what they want to do.
+- **Small challenges are welcome, hints are not.** It is fine, even good, to point
+  out an improvement to work they've done and pose it as a challenge (e.g. "this
+  De Morgan proof needs only one `em`; try splitting only on `q`"). Then stop. Do
+  not add hints, walkthroughs, or "ask yourself…" prompts. The user likes to work
+  things out alone and will ask for hints when they want them.
 
 ## Mental models that have landed
 
@@ -110,8 +117,27 @@ This document should be updated at the end of a tutoring session with the user.
 
 ## Where we are
 
-Working through TPIL's "Propositions and Proofs" chapter, including the classical
-logic section and the exercises. Last exercise set up: commutativity of ∧,
-written as `∀ (p q : Prop), (p ∧ q ↔ q ∧ p)` with `fun p q => Iff.intro … …`
-and `sorry`s left for the user to fill in. Next likely topic: quantifiers and
-equality (next TPIL chapter), and the remaining propositional exercises.
+Working through the exercises at the end of TPIL's "Propositions and Proofs"
+chapter, in `LeanPlay/Proofs.lean`.
+
+Done (constructive): commutativity of ∧ and ∨, associativity of ∧ and ∨,
+currying `(p → q → r) ↔ (p ∧ q → r)`, `((p ∨ q) → r) ↔ ((p → r) ∧ (q → r))`,
+`¬(p ∨ q) ↔ ¬p ∧ ¬q`, `¬p ∨ ¬q → ¬(p ∧ q)`, `¬(p ∧ ¬p)`, `p ∧ ¬q → ¬(p → q)`,
+`¬p → (p → q)`, `¬p ∨ q → (p → q)`, `p ∨ False ↔ p`, `p ∧ False ↔ False`,
+`¬(p ↔ ¬p)`, contraposition `(p → q) → (¬q → ¬p)`. Not yet done from that list:
+the distributivity laws.
+
+Done (classical): `(p → r ∨ s) → ((p → r) ∨ (p → s))` and De Morgan
+`¬(p ∧ q) → ¬p ∨ ¬q`.
+
+Open items from the last session (the user may or may not take these up; wait
+for them to say):
+
+- Their De Morgan proof splits on both `p` and `q`. It was pointed out that one
+  split (on `q`) suffices, as a challenge.
+- The classical exercise `¬(p → q) → p ∧ ¬q` was posed with a `sorry` skeleton.
+  (Posing it unasked, with a hint, is what prompted the two notes above.)
+
+Remaining classical exercises from TPIL: `¬(p → q) → p ∧ ¬q`,
+`(p → q) → (¬p ∨ q)`, `(¬q → ¬p) → (p → q)`, `p ∨ ¬p`, Peirce's law
+`((p → q) → p) → p`. After that the next chapter is quantifiers and equality.
