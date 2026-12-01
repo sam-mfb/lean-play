@@ -151,6 +151,9 @@ for them to say):
   restructure the first branch. User asked for hints, then for the answer:
   build `hnq` at top level (it uses only `hnpq`), and use `em` only to get `p`.
   Lesson: the shape shows `¬q` is constructive; only `p` (from `¬¬p`) is classical.
+  User then proved the constructive core `¬(p → q) → ¬¬p ∧ ¬q` on their own;
+  first version got `¬q` via a detour through `hnnp`, which they fixed when
+  told it could be more direct.
 
 Intuition that took work: why `p → q` holds when `p` is false. What landed:
 "every proof of `p` gives a proof of `q`, because any proof of `p` would already
