@@ -142,9 +142,16 @@ in a real case, and a constant function is the right proof of `p → r` given `r
 Open items from the last session (the user may or may not take these up; wait
 for them to say):
 
-- The classical exercise `¬(p → q) → p ∧ ¬q` was posed with a `sorry` skeleton.
-  (Posing it unasked, with a hint, is what prompted the two notes above.)
+- `¬(p → q) → p ∧ ¬q`: proved by splitting on `em p`. In the `¬p` branch they
+  build `p → q` via `absurd` and contradict `hnpq`; it felt awkward to them, and
+  was explained as a proof about an impossible branch. Posed as a challenge
+  (no hints given): the first branch can be restructured. (The `¬q` part does
+  not use `hp`, so it can be built outside the split; only `p` needs `em`.)
 
-Remaining classical exercises from TPIL: `¬(p → q) → p ∧ ¬q`,
-`(p → q) → (¬p ∨ q)`, `(¬q → ¬p) → (p → q)`, `p ∨ ¬p`, Peirce's law
+Intuition that took work: why `p → q` holds when `p` is false. What landed:
+"every proof of `p` gives a proof of `q`, because any proof of `p` would already
+give `False`" (vacuous truth, like "every unicorn in this room is purple"). The
+`∀ n, n > 5 → n > 3` example (instances at n = 2, 4) shows why it must be so.
+
+Remaining classical exercises from TPIL: `(p → q) → (¬p ∨ q)`, `(¬q → ¬p) → (p → q)`, `p ∨ ¬p`, Peirce's law
 `((p → q) → p) → p`. After that the next chapter is quantifiers and equality.
