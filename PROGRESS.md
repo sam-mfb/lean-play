@@ -128,13 +128,20 @@ currying `(p → q → r) ↔ (p ∧ q → r)`, `((p ∨ q) → r) ↔ ((p → r
 the distributivity laws.
 
 Done (classical): `(p → r ∨ s) → ((p → r) ∨ (p → s))` and De Morgan
-`¬(p ∧ q) → ¬p ∨ ¬q`.
+`¬(p ∧ q) → ¬p ∨ ¬q`. The De Morgan proof first split on both `p` and `q`; the
+user reduced it to one `em`. The lesson, in their words: remember to construct
+the `¬` as a function. With `hp` in hand, `¬q` is `fun hq => hnpq ⟨hp, hq⟩`, so
+no second split is needed. Which variable you split on doesn't matter; an
+earlier framing ("split only on `q`") wrongly implied it did.
+
+Unused variables: the user noticed one in the first classical proof too. There
+it is fine. In De Morgan, the unused argument sat in a branch with contradictory
+hypotheses, a sign of an unneeded split. In the first proof, `fun _hp => hr` is
+in a real case, and a constant function is the right proof of `p → r` given `r`.
 
 Open items from the last session (the user may or may not take these up; wait
 for them to say):
 
-- Their De Morgan proof splits on both `p` and `q`. It was pointed out that one
-  split (on `q`) suffices, as a challenge.
 - The classical exercise `¬(p → q) → p ∧ ¬q` was posed with a `sorry` skeleton.
   (Posing it unasked, with a hint, is what prompted the two notes above.)
 
