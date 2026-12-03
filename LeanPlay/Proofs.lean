@@ -221,7 +221,23 @@ example : (((p → q) → p) → p) :=
 -- Remaining exercises
 
 -- Distributivity of ∧ over ∨
-example (p q r: Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := sorry
+example (p q r: Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := 
+  Iff.intro
+    (fun hpqr: p ∧ (q ∨ r) => 
+      show (p ∧ q) ∨ (p ∧ r) from 
+        have hp: p := hpqr.left
+        hpqr.right.elim
+          (fun hq:q => Or.inl ⟨ hp, hq ⟩)
+          (fun hr:r => Or.inr ⟨ hp, hr⟩)
+
+    )
+    (fun hpqpr: (p ∧ q) ∨ (p ∧ r) =>
+      show p ∧ (q ∨ r) from 
+        hpqpr.elim
+          (fun hpq: p ∧ q => ⟨ hpq.left, (Or.inl hpq.right) ⟩)
+          (fun hpq: p ∧ r => ⟨ hpq.left, (Or.inr hpq.right) ⟩)
+    )
+    
 
 -- Distributivity of ∨ over ∧
 example (p q r: Prop) : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := sorry
