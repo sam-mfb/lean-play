@@ -2,6 +2,7 @@ open Classical
 
 -- Commutativity
 
+-- Commutativity of ∧
 example (p q: Prop) : p ∧ q ↔ q ∧ p := 
   Iff.intro
     (fun h: p ∧ q =>
@@ -12,6 +13,7 @@ example (p q: Prop) : p ∧ q ↔ q ∧ p :=
     )
 
 
+-- Commutativity of ∨
 example : ∀ (p q: Prop), (p ∨ q ↔ q ∨ p) := 
   fun p q => 
     Iff.intro
@@ -20,6 +22,7 @@ example : ∀ (p q: Prop), (p ∨ q ↔ q ∨ p) :=
 
 -- Associativity
 
+-- Associativity of ∧
 example (p q r: Prop) : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) :=
   Iff.intro 
     (fun h:(p ∧ q) ∧ r =>
@@ -27,6 +30,7 @@ example (p q r: Prop) : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) :=
     (fun h: p ∧ (q ∧ r) =>
       ⟨ ⟨ h.left, h.right.left ⟩, h.right.right ⟩ )
 
+-- Associativity of ∨
 example (p q r) : p ∨ (q ∨ r) ↔ (p ∨ q) ∨ r :=
   Iff.intro
     (fun h: p ∨ (q ∨ r) =>
@@ -48,6 +52,7 @@ example (p q r) : p ∨ (q ∨ r) ↔ (p ∨ q) ∨ r :=
 
 -- Other constructive properties
 
+-- Exportation (currying)
 example (p q r: Prop) : (p → (q → r)) ↔ (p ∧ q → r) := 
   Iff.intro
     (fun hpqr: p → (q → r) => (fun hpq: (p ∧ q) => 
@@ -73,6 +78,7 @@ example : ((p ∨ q) → r) ↔ ((p → r) ∧ (q → r)) :=
     )
 
 
+-- De Morgan's law for ∨
 example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := 
   Iff.intro
     (fun hnpq: ¬(p ∨ q) =>
@@ -84,18 +90,22 @@ example : ¬(p ∨ q) ↔ ¬p ∧ ¬q :=
           (fun hq:q=>hnpnq.right hq))
     )
 
+-- De Morgan's law for ∧ (constructive direction)
 example (p q: Prop) : ¬p ∨ ¬q → ¬(p ∧ q) :=
   (fun hnpnq => (fun hpq => hnpnq.elim (· hpq.left ) (· hpq.right )))
 
+-- Law of non-contradiction
 example : ¬(p ∧ ¬p) := (fun hpnp => hpnp.right hpnp.left)
 
 example (p q: Prop) : p ∧ ¬q → ¬(p → q) := 
   (fun hpnq: p ∧ ¬q => (fun hpq: p → q => hpnq.right (hpq hpnq.left)) )
 
 
+-- Ex falso quodlibet (principle of explosion)
 example (p q: Prop) : ¬p → (p → q) := 
   (fun hnp: ¬p => (fun hp:p => (absurd hp hnp)) )
 
+-- Material implication (constructive direction)
 example (p q: Prop) : ¬p ∨ q → (p → q) :=
   (fun hnpq: ¬p ∨ q => (fun hp:p => 
     hnpq.elim
@@ -104,11 +114,13 @@ example (p q: Prop) : ¬p ∨ q → (p → q) :=
   )
   )
 
+-- Identity law for ∨
 example (p:Prop) : p ∨ False ↔ p :=
   Iff.intro 
     (fun hpf: p ∨ False => hpf.elim (·) (False.elim))
     (fun hp: p => Or.inl hp)
 
+-- Domination (annihilation) law for ∧
 example (p: Prop) : p ∧ False ↔ False :=
   Iff.intro
     (fun hpf: p ∧ False => hpf.right)
@@ -120,6 +132,7 @@ example (p: Prop): ¬(p ↔ ¬p) :=
     hnp (hiffp.mpr hnp)
   )
 
+-- Contraposition (constructive direction)
 example : (p → q) → (¬q → ¬p) := 
   (fun hpq: p → q => (fun hnq: ¬q =>
     (fun hp:p => hnq (hpq hp) )
@@ -143,6 +156,7 @@ example (p r s: Prop) : (p → r ∨ s) → ((p → r) ∨ (p → s)) :=
       )
   )
 
+-- De Morgan's law for ∧ (classical direction)
 example (p q: Prop) : ¬(p ∧ q) → ¬p ∨ ¬q :=
   (fun hnpq: ¬(p ∧ q) =>
     (em p).elim
@@ -179,6 +193,7 @@ example : ¬(p → q) → ¬¬p ∧ ¬q :=
 
 --
 
+-- Contraposition (classical direction)
 example (p q: Prop) : (¬q → ¬p) → (p → q) :=
   (fun hnqnp : ¬q → ¬p =>
     (fun hp: p =>
@@ -188,8 +203,10 @@ example (p q: Prop) : (¬q → ¬p) → (p → q) :=
     )
   )
 
+-- Law of excluded middle
 example : p ∨ ¬p := em p
 
+-- Peirce's law
 example : (((p → q) → p) → p) := 
   (fun hpqp: ((p → q) → p) =>
     (em p).elim
@@ -200,3 +217,14 @@ example : (((p → q) → p) → p) :=
       absurd  (hpqp hpq) hnp
     )
   )
+
+-- Remaining exercises
+
+-- Distributivity of ∧ over ∨
+example (p q r: Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := sorry
+
+-- Distributivity of ∨ over ∧
+example (p q r: Prop) : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := sorry
+
+-- Material implication (classical direction)
+example (p q: Prop) : (p → q) → (¬p ∨ q) := sorry
