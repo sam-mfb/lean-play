@@ -160,5 +160,13 @@ Intuition that took work: why `p → q` holds when `p` is false. What landed:
 give `False`" (vacuous truth, like "every unicorn in this room is purple"). The
 `∀ n, n > 5 → n > 3` example (instances at n = 2, 4) shows why it must be so.
 
-Remaining classical exercises from TPIL: `(p → q) → (¬p ∨ q)`, `(¬q → ¬p) → (p → q)`, `p ∨ ¬p`, Peirce's law
-`((p → q) → p) → p`. After that the next chapter is quantifiers and equality.
+Also done (classical): `(¬q → ¬p) → (p → q)`, `p ∨ ¬p`, Peirce's law
+`((p → q) → p) → p` (split on `em p`; in the `¬p` branch build `p → q` and feed
+it to the hypothesis). Not in the file yet: the two distributivity laws and
+`(p → q) → (¬p ∨ q)`.
+
+Started chapter 4 (Quantifiers and Equality): explained the opening paragraph.
+A predicate `p : α → Prop` returns a proposition for each `x`; `p x` is a box
+(a claim), "p holds of x" means having a marble in it. Relations
+`r : α → α → Prop` are curried; `r x` is a predicate. Flagged that `p` now
+often names a predicate, not a proposition.

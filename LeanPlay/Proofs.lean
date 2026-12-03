@@ -177,3 +177,26 @@ example : ¬(p → q) → ¬¬p ∧ ¬q :=
     ⟨ hnnp, hnq ⟩ 
   )
 
+--
+
+example (p q: Prop) : (¬q → ¬p) → (p → q) :=
+  (fun hnqnp : ¬q → ¬p =>
+    (fun hp: p =>
+      (em q).elim
+      (fun hq: q => hq)
+      (fun hnq: ¬q => absurd hp (hnqnp hnq) )
+    )
+  )
+
+example : p ∨ ¬p := em p
+
+example : (((p → q) → p) → p) := 
+  (fun hpqp: ((p → q) → p) =>
+    (em p).elim
+    (fun hp:p => hp)
+    (fun hnp:¬p =>
+      have hpq: p → q := 
+        (fun hp: p => absurd hp hnp)
+      absurd  (hpqp hpq) hnp
+    )
+  )
