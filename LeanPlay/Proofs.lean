@@ -240,7 +240,29 @@ example (p q r: Prop) : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) :=
     
 
 -- Distributivity of ∨ over ∧
-example (p q r: Prop) : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := sorry
+example (p q r: Prop) : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := 
+  Iff.intro
+    (fun hpqr: p ∨ (q ∧ r) =>
+      hpqr.elim
+        (fun hp:p => ⟨ Or.inl hp, Or.inl hp ⟩)
+        (fun hqr: q ∧ r => ⟨ Or.inr hqr.left, Or.inr hqr.right ⟩)
+    )
+    (fun hpqpr: (p ∨ q) ∧ (p ∨ r) =>
+      have hpq: p ∨ q := hpqpr.left
+      have hpr: p ∨ r := hpqpr.right
+      hpq.elim
+        (fun hp:p => Or.inl hp)
+        (fun hq:q => 
+          hpr.elim
+            (fun hp:p => Or.inl hp)
+            (fun hr:r => Or.inr ⟨ hq, hr ⟩)
+        )
+    )
 
 -- Material implication (classical direction)
-example (p q: Prop) : (p → q) → (¬p ∨ q) := sorry
+example (p q: Prop) : (p → q) → (¬p ∨ q) := 
+  (fun hpq: p → q => 
+    (em p).elim
+    (fun hp:p => Or.inr (hpq hp))
+    (fun hnp:¬p => Or.inl hnp)
+  )
