@@ -162,8 +162,10 @@ give `False`" (vacuous truth, like "every unicorn in this room is purple"). The
 
 Also done (classical): `(¬q → ¬p) → (p → q)`, `p ∨ ¬p`, Peirce's law
 `((p → q) → p) → p` (split on `em p`; in the `¬p` branch build `p → q` and feed
-it to the hypothesis). Not in the file yet: the two distributivity laws and
-`(p → q) → (¬p ∨ q)`.
+it to the hypothesis). Then finished the last ones: both distributivity laws
+and material implication `(p → q) → (¬p ∨ q)` (one `em p`). All TPIL
+propositional exercises are done; proofs in `LeanPlay/Proofs.lean` are labeled
+with their standard names (De Morgan, Peirce, explosion, etc.).
 
 Started chapter 4 (Quantifiers and Equality): explained the opening paragraph.
 A predicate `p : α → Prop` returns a proposition for each `x`; `p x` is a box
