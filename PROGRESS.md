@@ -173,3 +173,24 @@ A predicate `p : α → Prop` returns a proposition for each `x`; `p x` is a box
 (a claim), "p holds of x" means having a marble in it. Relations
 `r : α → α → Prop` are curried; `r x` is a predicate. Flagged that `p` now
 often names a predicate, not a proposition.
+
+Chapter 4 topics covered since:
+
+- ∀-intro is `fun x =>`, ∀-elim is application `h y` (same rules as →). The bound
+  variable "matters" in that the result type mentions it; "unused" for → means
+  not mentioned in the result type, not unused in the body.
+- `variable` declares assumptions; `trans_r a b c hab hbc : r a c` is a proof
+  relative to them, and theorems using them take them as parameters.
+- Universe rule `(x : α) → β : Sort (imax i j)`. Concrete examples:
+  `empties : (α : Type) → List α` lives in `Type 1` (the domain pulls it up;
+  `List α : Type`); Lean rejects `empties` applied to its own type. `Type → Prop`
+  is `Type 1` (codomain is Prop itself, j = 1); `Type → True` is a Prop.
+  `→` vs `∀` notation doesn't decide the universe; whether the body is a
+  proposition does. User conceded nothing wrong in their view that a logical
+  universal quantifier always yields a Prop; that's correct.
+- Why impredicativity: keeps all statements in one Prop so logic tools (em, ∧)
+  apply uniformly; safe because data can't be extracted from proofs
+  (`Or.elim` targets Prop, `Classical.choice` must be an axiom) plus proof
+  irrelevance. From Coquand's Calculus of Constructions.
+- User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
+  `List α : Type`), "qualifier/classifier" for "quantifier".
