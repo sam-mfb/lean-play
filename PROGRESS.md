@@ -35,7 +35,8 @@ This document should be updated at the end of a tutoring session with the user.
 
 ## Mental models that have landed
 
-- **Boxes and marbles.** A sort (`Prop`, `Type`, `Type 1`, …) is a shelf of boxes.
+- **Boxes and marbles** (user now finds this pedantic; use it only if they are
+  struggling). A sort (`Prop`, `Type`, `Type 1`, …) is a shelf of boxes.
   A box is a type (its type is a sort). A marble is a term whose type is _not_ a
   sort. `5 : Nat` and `h : p` are both marbles; `Nat` and `p` are both boxes.
   "Is it a box?" depends only on whether its type is a sort.
