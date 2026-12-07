@@ -192,5 +192,10 @@ Chapter 4 topics covered since:
   apply uniformly; safe because data can't be extracted from proofs
   (`Or.elim` targets Prop, `Classical.choice` must be an axiom) plus proof
   irrelevance. From Coquand's Calculus of Constructions.
+- Started TPIL 4.6 exercises in `LeanPlay/Chap4.lean`. On exercise 1
+  (`(∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x)`) they first wrapped the whole
+  right side in `fun x`, which rebuilt the left side. Lesson: the outermost
+  connective of the goal picks the intro rule; the right side is an ∧ of two ∀s.
+  Fixed the → direction themselves.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
