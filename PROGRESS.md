@@ -196,6 +196,14 @@ Chapter 4 topics covered since:
   (`(∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x)`) they first wrapped the whole
   right side in `fun x`, which rebuilt the left side. Lesson: the outermost
   connective of the goal picks the intro rule; the right side is an ∧ of two ∀s.
-  Fixed the → direction themselves.
+  Fixed the → direction themselves, then did ← (∀-intro outside, ∧-intro
+  inside: the mirror image). Exercise 1 done.
+- Proposition vs proof took several passes. What landed: `p x : Prop` is the
+  claim (exists automatically by typing); `h x` is the proof that it holds.
+  `h` is assumed, so the theorem is relative to it. Vacuous example that helped:
+  `p := (· > 5)`, `q := (· > 3)` on Nat; no `h` exists, theorem vacuously true.
+  Also clarified: `∀` is the type of (possibly) dependent functions, not the
+  function; `→` is the non-dependent case; Ch. 3 functions mostly took proofs,
+  Ch. 4 ones take elements of α.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
