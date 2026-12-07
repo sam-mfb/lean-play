@@ -198,6 +198,10 @@ Chapter 4 topics covered since:
   connective of the goal picks the intro rule; the right side is an ∧ of two ∀s.
   Fixed the → direction themselves, then did ← (∀-intro outside, ∧-intro
   inside: the mirror image). Exercise 1 done.
+- Exercise 2: user wrote it as an iff, but TPIL states
+  `(∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x)` (one way). → direction done.
+  The ← direction is unprovable (counterexample: p x := x = 0, q x := False on
+  Nat); explained when they asked for a hint on its `sorry`.
 - Proposition vs proof took several passes. What landed: `p x : Prop` is the
   claim (exists automatically by typing); `h x` is the proof that it holds.
   `h` is assumed, so the theorem is relative to it. Vacuous example that helped:
