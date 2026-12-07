@@ -201,7 +201,12 @@ Chapter 4 topics covered since:
 - Exercise 2: user wrote it as an iff, but TPIL states
   `(∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x)` (one way). → direction done.
   The ← direction is unprovable (counterexample: p x := x = 0, q x := False on
-  Nat); explained when they asked for a hint on its `sorry`.
+  Nat); explained when they asked for a hint on its `sorry`. User prefers
+  intuitive counterexamples over ones using `False`; `x > 5` / `x > 10` and
+  "every student who passed got an A" worked.
+- Exercise 3 `(∀ x, p x) ∨ (∀ x, q x) → ∀ x, p x ∨ q x` done. User correctly
+  explained why the converse fails (right side lets the side vary per x;
+  even/odd counterexample).
 - Proposition vs proof took several passes. What landed: `p x : Prop` is the
   claim (exists automatically by typing); `h x` is the proof that it holds.
   `h` is assumed, so the theorem is relative to it. Vacuous example that helped:
