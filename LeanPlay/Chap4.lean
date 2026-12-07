@@ -34,3 +34,16 @@ example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) :=
         )
       )
     )
+
+example: (∀ x, p x) ∨ (∀ x, q x) → (∀ x, p x ∨ q x) :=
+  ( fun h: (∀ x, p x) ∨ (∀ x, q x) =>
+    (fun x: α =>
+      h.elim
+        (fun hp: ∀ x, p x =>
+          Or.inl (hp x)
+        )
+        (fun hq: ∀ x, q x =>
+          Or.inr (hq x)
+        )
+    )
+  )
