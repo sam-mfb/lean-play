@@ -22,3 +22,15 @@ example : (∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x) :=
           (h.right x)
       )
     )
+
+-- note this only works one way because the right side is true vacuously if p x isn't true for all x (when pigs fly -> the sky is green is a true statement) and so it doesn't let you infer the left side
+
+example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) := 
+    (fun h: (∀ x, p x → q x) =>
+      (fun hp: (∀ x, p x) =>
+        (fun x: α =>
+          have hpq := h x
+          hpq (hp x)
+        )
+      )
+    )
