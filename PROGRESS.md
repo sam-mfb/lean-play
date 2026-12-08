@@ -214,5 +214,9 @@ Chapter 4 topics covered since:
   Also clarified: `∀` is the type of (possibly) dependent functions, not the
   function; `→` is the non-dependent case; Ch. 3 functions mostly took proofs,
   Ch. 4 ones take elements of α.
+- Equality section: user read `Eq.refl a : a = a` as `=` being "part of a
+  type". Explained: `=` is notation for `Eq : α → α → Prop` (their guess was
+  right); `a = a` is `Eq a a`, a proposition; `Eq.refl a` is a proof of it.
+  Same predicate/proposition/proof split as before. (They wrote `α = α` for `a = a`.)
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
