@@ -218,5 +218,8 @@ Chapter 4 topics covered since:
   type". Explained: `=` is notation for `Eq : α → α → Prop` (their guess was
   right); `a = a` is `Eq a a`, a proposition; `Eq.refl a` is a proof of it.
   Same predicate/proposition/proof split as before. (They wrote `α = α` for `a = a`.)
+- Reduction / definitional equality: walked through "common reduct" and the
+  three `Eq.refl _` examples (beta, projection, Nat.add recursion). Contrast
+  shown: `n + 0 = n` is by refl, `0 + n = n` is not (recursion on 2nd arg).
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
