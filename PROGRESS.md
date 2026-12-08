@@ -221,5 +221,10 @@ Chapter 4 topics covered since:
 - Reduction / definitional equality: walked through "common reduct" and the
   three `Eq.refl _` examples (beta, projection, Nat.add recursion). Contrast
   shown: `n + 0 = n` is by refl, `0 + n = n` is not (recursion on 2nd arg).
+- `rfl` as proof by computation: landed. Distinguished "what's proved" (the
+  equation) from "why Lean accepts it" (types match after reduction).
+- `▸` chains in the calculational example hurt. Told them: in practice use
+  `calc` (later in 4.x) and `rw` (tactics, ch. 5); understand `▸` once by
+  splitting the chain into `have`s with explicit types, reading right to left.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
