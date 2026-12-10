@@ -3,6 +3,7 @@
 -- 1
 
 variable (α: Type) (p q: α → Prop)
+variable (r: Prop)
 
 example : (∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x) :=
   Iff.intro
@@ -47,3 +48,23 @@ example: (∀ x, p x) ∨ (∀ x, q x) → (∀ x, p x ∨ q x) :=
         )
     )
   )
+
+-- 2
+
+example: α → ((∀ x : α, r) ↔ r) :=
+  (fun a: α =>
+  Iff.intro
+    (fun h:(∀ x: α, r) => h a)
+    (fun hr: r => fun (x: α) => hr)
+  )
+
+example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r :=
+  Iff.intro
+    (fun h: (∀ x, p x ∨ r) =>
+      sorry
+    )
+    (fun h: (∀ x, p x) ∨ r =>
+      sorry
+    )
+
+
