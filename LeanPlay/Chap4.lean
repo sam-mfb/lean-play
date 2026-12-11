@@ -61,10 +61,25 @@ example: α → ((∀ x : α, r) ↔ r) :=
 example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r :=
   Iff.intro
     (fun h: (∀ x, p x ∨ r) =>
-      sorry
+      (Classical.em r).elim
+      (fun hr: r => Or.inr hr)
+      (fun hnr: ¬r => 
+        Or.inl (fun x =>
+        have hpxr: (p x ∨ r) := h x
+        hpxr.elim
+          (fun hpx: p x => hpx)
+          (fun hr: r => absurd hr hnr)
+        )
+      )
     )
     (fun h: (∀ x, p x) ∨ r =>
-      sorry
+      (fun x => 
+      h.elim
+        (fun hpx: (∀ x, p x) =>
+          Or.inl (hpx x)
+        )
+        (fun hr: r => Or.inr hr)
+      )
     )
 
 
