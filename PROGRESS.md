@@ -240,5 +240,9 @@ Chapter 4 topics covered since:
   False in general: explained False has no intro, only reached by applying a
   `¬p` to a `p` you build (`hnp hp`, `hnp (hqp hq)`). Unsure about this
   "goal is False → work by elimination" pattern; watch for it.
+- Barber: still stuck ("nothing to apply either direction to"). Hint given:
+  build ¬S yourself with `fun` (De Morgan lesson), and pointed out `hb` is
+  `p ↔ ¬p`, already refuted in `LeanPlay/Chap3.lean` (`¬(p ↔ ¬p)`). User did
+  not connect the barber to that earlier exercise on their own.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
