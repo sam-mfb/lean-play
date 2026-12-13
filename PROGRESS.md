@@ -226,5 +226,10 @@ Chapter 4 topics covered since:
 - `▸` chains in the calculational example hurt. Told them: in practice use
   `calc` (later in 4.x) and `rw` (tactics, ch. 5); understand `▸` once by
   splitting the chain into `have`s with explicit types, reading right to left.
+- Barber paradox exercise: user misread `h : ∀ x, shaves barber x ↔ ¬ shaves x x`
+  as two claims ("barber shaves all" and "no one shaves anyone"), thinking it
+  excluded self-shaving non-barbers. Corrected: ∀ scopes over the whole iff;
+  `shaves x x` is self-shaving; it is exactly "all and only". Did not give away
+  the instantiation step.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

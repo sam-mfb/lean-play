@@ -54,8 +54,8 @@ example: (∀ x, p x) ∨ (∀ x, q x) → (∀ x, p x ∨ q x) :=
 example: α → ((∀ x : α, r) ↔ r) :=
   (fun a: α =>
   Iff.intro
-    (fun h:(∀ x: α, r) => h a)
-    (fun hr: r => fun (x: α) => hr)
+    (fun h:(∀ _x: α, r) => h a)
+    (fun hr: r => fun (_x: α) => hr)
   )
 
 example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r :=
@@ -83,3 +83,17 @@ example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r :=
     )
 
 
+example : ( ∀ x, r → p x) ↔ (r → ∀ x, p x) :=
+  Iff.intro
+    (fun h: (∀ x, r → p x) =>
+      (fun hr: r =>
+        (fun x => h x hr)
+      )
+    )
+    (fun h: r → ∀ x, p x =>
+      (fun x =>
+        (fun hr =>
+          (h hr) x
+        )
+      )
+    )
