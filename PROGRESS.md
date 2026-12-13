@@ -231,5 +231,9 @@ Chapter 4 topics covered since:
   excluded self-shaving non-barbers. Corrected: ∀ scopes over the whole iff;
   `shaves x x` is self-shaving; it is exactly "all and only". Did not give away
   the instantiation step.
+- Barber setup: user wrote `fun h => fun x => Iff.intro ...` with goal `False`
+  (intro rules where only elims apply; re-bound `h` already left of colon).
+  Hint given: False has no intro rule; use `h` (∀-elim on a man of your choice,
+  then use the iff). Did not say which man.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
