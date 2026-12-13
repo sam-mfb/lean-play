@@ -235,5 +235,10 @@ Chapter 4 topics covered since:
   (intro rules where only elims apply; re-bound `h` already left of colon).
   Hint given: False has no intro rule; use `h` (∀-elim on a man of your choice,
   then use the iff). Did not say which man.
+- Barber, continued: user needed the setup spelled out (gave skeleton with
+  `have hb := h barber`, `hb.mp`, `hb.mpr`, `sorry`). Then asked how to prove
+  False in general: explained False has no intro, only reached by applying a
+  `¬p` to a `p` you build (`hnp hp`, `hnp (hqp hq)`). Unsure about this
+  "goal is False → work by elimination" pattern; watch for it.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
