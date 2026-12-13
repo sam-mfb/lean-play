@@ -251,5 +251,11 @@ Chapter 4 topics covered since:
   intro and can only come from eliminating a hypothesis (`h₂`). Strategy: when
   the goal is False and all hypotheses are conditional, build something by intro
   (often a function) to unlock them.
+- User asked for the intuition behind "you can always construct a ¬". Corrected:
+  you can always *start* one (`fun hs =>`), not finish it. Intuition given via
+  the "when" reading: ¬S = no situation where S holds = refutation; `fun` is the
+  informal "suppose S, derive contradiction". Mapped the English barber argument
+  onto their proof. Asymmetry: proving S needs evidence for S; refuting S only
+  needs a hypothetical argument.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
