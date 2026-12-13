@@ -244,5 +244,12 @@ Chapter 4 topics covered since:
   build ¬S yourself with `fun` (De Morgan lesson), and pointed out `hb` is
   `p ↔ ¬p`, already refuted in `LeanPlay/Chap3.lean` (`¬(p ↔ ¬p)`). User did
   not connect the barber to that earlier exercise on their own.
+- Barber done by the user. Asked why ¬ can be built "from thin air" but an
+  affirmative can't. Explained: the split is intro-rule availability, not
+  ¬ vs affirmative. Function-shaped goals (→, ∀, ¬) are built with `fun`, which
+  hands you a free hypothesis; `shaves` is an opaque `variable`, so S has no
+  intro and can only come from eliminating a hypothesis (`h₂`). Strategy: when
+  the goal is False and all hypotheses are conditional, build something by intro
+  (often a function) to unlock them.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
