@@ -29,6 +29,9 @@ This document should be updated at the end of a tutoring session with the user.
   De Morgan proof needs only one `em`; try splitting only on `q`"). Then stop. Do
   not add hints, walkthroughs, or "ask yourself…" prompts. The user likes to work
   things out alone and will ask for hints when they want them.
+- **Update PROGRESS.md rarely.** Only when the user asks or at an obvious
+  stopping point (e.g. a proof checked and correct, or the user wrapping up),
+  not after every prompt.
 - **Keep PROGRESS.md upkeep invisible.** Update, commit, and push it without
   mentioning it. Don't announce or summarize those updates; it interrupts the
   conversation.
@@ -257,5 +260,8 @@ Chapter 4 topics covered since:
   informal "suppose S, derive contradiction". Mapped the English barber argument
   onto their proof. Asymmetry: proving S needs evidence for S; refuting S only
   needs a hypothetical argument.
+- Closed the loop: "suppose ¬P, derive False" proves ¬¬P; ¬¬P → P is classical.
+  Refined the user's "¬P never gets me to P" (it can via hypotheses, as with h₂
+  in the barber proof); reductio stays constructive when the target is a ¬.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
