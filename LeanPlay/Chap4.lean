@@ -117,3 +117,8 @@ def even (n: Nat) : Prop := ∃ x, x * 2 = n
 example : even 4 := Exists.intro 2 (Eq.refl (2*2))
 example : even 4 := Exists.intro 2 (Eq.refl 4)
 example : even 4 := Exists.intro 2 rfl
+
+def prime (n: Nat) : Prop := ¬ ( (∃ x, (∃ y, y * x = n ∧ (y ≠ 1) ∧  (x ≠ 1))) ∨ n = 1 )
+
+example : ¬ prime 1 := fun x => x (Or.inr rfl)
+
