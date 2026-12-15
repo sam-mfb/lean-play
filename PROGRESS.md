@@ -263,5 +263,12 @@ Chapter 4 topics covered since:
 - Closed the loop: "suppose ¬P, derive False" proves ¬¬P; ¬¬P → P is classical.
   Refined the user's "¬P never gets me to P" (it can via hypotheses, as with h₂
   in the barber proof); reductio stays constructive when the target is a ¬.
+- Exercise set 4 (define `even`, `prime`, Goldbach, etc. as Props). `even` went
+  through: `n/2 = 0` (wrong: Nat `/` floors, so it means n < 2; Lean checks type,
+  not intent), `n % 2 = 0` (correct), `∃ x, n / 2 = x` (wrong: always true, witness
+  `n / 2`), then `∃ x, x * 2 = n` (correct). Showed `even 4` proof:
+  `Exists.intro 2 rfl` / `⟨2, rfl⟩`. Clarified "witness": the value for `x` only,
+  separate from the evidence; one of possibly many; ∃-elim gives an anonymous one.
+  Next in set 4: `prime` and the rest (user's choice).
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

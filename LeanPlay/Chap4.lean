@@ -109,4 +109,11 @@ example (h: ∀ x:men, shaves barber x ↔ ¬ shaves x x) : False :=
   have hns : ¬ shaves barber barber := (fun hs: shaves barber barber => (h₁ hs) hs)
   hns (h₂ hns) 
 
+-- 4
 
+-- def even (n: Nat) : Prop := n % 2 = 0
+def even (n: Nat) : Prop := ∃ x, x * 2 = n
+
+example : even 4 := Exists.intro 2 (Eq.refl (2*2))
+example : even 4 := Exists.intro 2 (Eq.refl 4)
+example : even 4 := Exists.intro 2 rfl
