@@ -97,3 +97,16 @@ example : ( ∀ x, r → p x) ↔ (r → ∀ x, p x) :=
         )
       )
     )
+
+-- 3
+
+variable (men: Type) (barber: men)
+variable (shaves: men → men → Prop)
+
+example (h: ∀ x:men, shaves barber x ↔ ¬ shaves x x) : False :=
+  have h₁ := (h barber).mp
+  have h₂ := (h barber).mpr
+  have hns : ¬ shaves barber barber := (fun hs: shaves barber barber => (h₁ hs) hs)
+  hns (h₂ hns) 
+
+
