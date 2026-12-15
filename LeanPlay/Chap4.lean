@@ -118,7 +118,20 @@ example : even 4 := Exists.intro 2 (Eq.refl (2*2))
 example : even 4 := Exists.intro 2 (Eq.refl 4)
 example : even 4 := Exists.intro 2 rfl
 
-def prime (n: Nat) : Prop := ¬ ( (∃ x, (∃ y, y * x = n ∧ (y ≠ 1) ∧  (x ≠ 1))) ∨ n = 1 )
+def divides (d n: Nat) : Prop := ∃ x, d * x = n
 
-example : ¬ prime 1 := fun x => x (Or.inr rfl)
+example : divides 4 12 := ⟨ 3, rfl ⟩ 
+
+--def prime (n: Nat) : Prop := ¬ ( (∃ x, (∃ y, y * x = n ∧ (y ≠ 1) ∧  (x ≠ 1))) ∨ n = 1 )
+
+def prime (n: Nat) : Prop := (n > 1) ∧ (∀ x, divides x n → x = n  ∨ x = 1)
+
+example : ¬ prime 1 := fun x => (Nat.lt_irrefl 1) x.left  
+example : ¬ prime 4 := fun x => 
+  have h := x.right 2
+  have p := ⟨ 2, rfl ⟩
+  have hp := h p
+  hp.elim
+    (fun x => nomatch x)
+    (fun x => nomatch x)
 

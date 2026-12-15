@@ -269,6 +269,20 @@ Chapter 4 topics covered since:
   `n / 2`), then `∃ x, x * 2 = n` (correct). Showed `even 4` proof:
   `Exists.intro 2 rfl` / `⟨2, rfl⟩`. Clarified "witness": the value for `x` only,
   separate from the evidence; one of possibly many; ∃-elim gives an anonymous one.
-  Next in set 4: `prime` and the rest (user's choice).
+- `Exists.intro` signature: user thought first explicit arg was a type; it's the
+  witness `w : α` (α implicit, any Sort), then `p w`.
+- `prime`: user's "there does not exist…" instinct is valid Lean (`¬ ∃`). Versions:
+  `¬∃ x y, y*x = n ∧ y != 1 ∧ x != 1` (let 1 in; `!=` is Bool, prefer `≠`);
+  added `∨ n = 1` (correct, but the ∃ scope swallowed the ∨); then parenthesized
+  as `¬(∃…) ∨ n = 1` (wrong: ¬ binds tighter than ∨). Moved to the positive
+  form with a `divides` helper: `n > 1 ∧ ∀ x, divides x n → x = n ∨ x = 1` (final).
+  Taught: restricted ∀ is `∀ x, cond → claim`; restricted ∃ uses `∧`, not `→`.
+- Proving negatives: `¬prime 1` via `Nat.lt_irrefl 1 hp.left` (arithmetic facts
+  need library lemmas, not logic); `¬prime 4` via `hp.right 2 ⟨2, rfl⟩`, then
+  `Or.elim` with `fun e => nomatch e` for `2 = 4` / `2 = 1`. User had swapped
+  function and argument once (`(Or.inr rfl) x`). Style tip that landed: annotate
+  `have` types, combine applications, name hypotheses `hp4` not `x`.
+  Remaining in set 4: infinitely_many_primes, Fermat primes, Goldbach (strong,
+  weak), FLT; then the ∃ identities (set 5).
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
