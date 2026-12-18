@@ -291,6 +291,11 @@ Chapter 4 topics covered since:
   had ∃ instead of ¬∃ and no conditions; then used `→` inside `¬ ∃` (the warned
   trap: vacuous witness a := 0); fixed with `∧`. Restricted-∃-uses-∧ needed
   reinforcement even right after being taught.
+  Spotted the redundant `c > 0` in FLT themselves (needs n ≥ 1, not n > 2).
+  Discussion that landed: ∀ pairs with →, ∃ with ∧; each mismatch breaks
+  (∀ with ∧ is too strong; ∃ with → admits vacuous witnesses); negation swaps
+  both (`¬∃ x, P ∧ Q ↔ ∀ x, P → ¬Q`). `P ∧ Q` implies `P → Q`; they are
+  equivalent only once `P` is known.
   Remaining: set 5, the ∃ identities from TPIL 4.4.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

@@ -135,3 +135,16 @@ example : ¬ prime 4 := fun x =>
     (fun x => nomatch x)
     (fun x => nomatch x)
 
+
+def infinitely_many_primes : Prop := ∀ x:Nat, (∃ y, y>x ∧ prime y)
+
+def Fermat_prime (n: Nat) : Prop := prime n ∧ (∃ y, (2 ^ 2 ^ y) + 1 = n)
+
+def infinitely_many_Fermat_primes : Prop := ∀ x:Nat, (∃ y, y>x ∧ Fermat_prime y)
+
+def goldbach_conjecture : Prop := ∀ x:Nat, (even x ∧ x > 2) → ∃ (y z:Nat) , prime y ∧ prime z ∧ y + z = x
+
+def goldbach_weak_conjecture : Prop := ∀ x:Nat, (¬ even x) → (x > 5) → ∃ (a b c:Nat) , prime a ∧ prime b ∧ prime c ∧ a + b + c = x
+
+def fermats_last_theorem : Prop := ∀ n:Nat, n > 2 → ¬ ∃ (a b c: Nat),(a > 0 ∧ b > 0 ∧ c > 0) ∧ a ^ n + b ^ n = c ^ n
+
