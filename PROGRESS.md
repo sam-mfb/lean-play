@@ -282,7 +282,15 @@ Chapter 4 topics covered since:
   `Or.elim` with `fun e => nomatch e` for `2 = 4` / `2 = 1`. User had swapped
   function and argument once (`(Or.inr rfl) x`). Style tip that landed: annotate
   `have` types, combine applications, name hypotheses `hp4` not `x`.
-  Remaining in set 4: infinitely_many_primes, Fermat primes, Goldbach (strong,
-  weak), FLT; then the ∃ identities (set 5).
+- Set 4 finished (2026-12-18). infinitely_many_primes: first `∀ x, prime x → ∃ y > x,
+  prime y` (equivalent only given some prime exists; vacuous otherwise), then
+  `∃ x, prime x ∧ ∃ y > x …` (only says "two primes"; ∃ can't express
+  "infinitely many"), then `∀ x, prime x ∨ ∃ …` (correct, disjunct redundant),
+  final `∀ x, ∃ y, y > x ∧ prime y`. Exponents: `^`, right-associative. Fermat
+  prime: forgot `+ 1` at first. Goldbach: forgot `x > 2` (false at 0). FLT: first
+  had ∃ instead of ¬∃ and no conditions; then used `→` inside `¬ ∃` (the warned
+  trap: vacuous witness a := 0); fixed with `∧`. Restricted-∃-uses-∧ needed
+  reinforcement even right after being taught.
+  Remaining: set 5, the ∃ identities from TPIL 4.4.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
