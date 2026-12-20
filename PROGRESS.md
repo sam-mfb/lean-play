@@ -306,6 +306,10 @@ Chapter 4 topics covered since:
   lambda); used `def` inside a term and `And.intro x ¬x` for the proposition
   `x ∧ ¬x` (proof vs claim again) and swapped function/argument again. Final
   answers: `⟨1 = 1, rfl⟩`, `⟨False, fun q => q⟩`.
-  Remaining: set 5, the ∃ identities from TPIL 4.4.
+  User preferred reading `fun q => q : ¬False` as "need q → False, and q is
+  already False" over unfolding; agreed (it's `¬False` that unfolds, not `False`).
+- Set 5 (the 11 ∃ identities from TPIL 4.4) added to `LeanPlay/Chap4.lean` as
+  `sorry`s in `section exists_identities` with `open Classical` (2026-12-20).
+  None attempted yet. Session ended there.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
