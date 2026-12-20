@@ -296,6 +296,16 @@ Chapter 4 topics covered since:
   (∀ with ∧ is too strong; ∃ with → admits vacuous witnesses); negation swaps
   both (`¬∃ x, P ∧ Q ↔ ∀ x, P → ¬Q`). `P ∧ Q` implies `P → Q`; they are
   equivalent only once `P` is known.
+- Terminology: witness (∃-intro, you choose) vs eigenvariable / arbitrary element
+  (∀-intro, caller chooses; fresh). `x > 0` is notation for `0 < x`.
+- Supplementary ∃-intro drills in `LeanPlay/Chap4-supp.lean` (12 exercises), all
+  done 2026-12-20. Stumbles: picked witness needing arithmetic (1 instead of 2
+  for `y + 1 < x` from `3 < x`); put `Exists.intro` before `fun` on a `∀ n, ∃ k`
+  goal (outermost-connective lesson again; also used a function as witness);
+  forgot nested-∃ notation; `have` hides a witness's value (needed inline
+  lambda); used `def` inside a term and `And.intro x ¬x` for the proposition
+  `x ∧ ¬x` (proof vs claim again) and swapped function/argument again. Final
+  answers: `⟨1 = 1, rfl⟩`, `⟨False, fun q => q⟩`.
   Remaining: set 5, the ∃ identities from TPIL 4.4.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
