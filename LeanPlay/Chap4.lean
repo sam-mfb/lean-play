@@ -157,10 +157,43 @@ open Classical
 variable (α : Type) (p q : α → Prop)
 variable (r : Prop)
 
-example : (∃ x : α, r) → r := sorry
-example (a : α) : r → (∃ x : α, r) := sorry
-example : (∃ x, p x ∧ r) ↔ (∃ x, p x) ∧ r := sorry
-example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) := sorry
+example : (∃ x : α, r) → r := 
+  (fun h =>
+    h.elim (fun _w (hw) => hw)
+  )
+
+example (a : α) : r → (∃ x : α, r) := 
+  (fun h: r =>
+    Exists.intro a h
+  )
+
+example : (∃ x, p x ∧ r) ↔ (∃ x, p x) ∧ r := 
+  Iff.intro
+  (fun h: ∃ x, p x ∧ r => 
+    h.elim (fun w (hw) =>
+    And.intro
+    (Exists.intro w hw.left)
+    hw.right
+    )
+  )
+  (fun h: (∃ x, p x) ∧ r =>
+    have hepx := h.left
+    have hr := h.right
+    hepx.elim (fun w (hw) => Exists.intro w ⟨ hw, hr ⟩)
+  )
+
+example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) := 
+  Iff.intro
+    (fun h : ∃ x, p x ∨ q x => h.elim fun w (hw) => 
+      hw.elim
+        (fun h: p w => Or.inl (Exists.intro w h ))
+        (fun h: q w => Or.inr (Exists.intro w h ))
+    )
+    (fun h => 
+      h.elim
+        (fun hl => hl.elim fun w (hw) => Exists.intro w (Or.inl hw))
+        (fun hr => hr.elim fun w (hw) => Exists.intro w (Or.inr hw))
+    )
 
 example : (∀ x, p x) ↔ ¬ (∃ x, ¬ p x) := sorry
 example : (∃ x, p x) ↔ ¬ (∀ x, ¬ p x) := sorry
