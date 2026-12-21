@@ -310,6 +310,12 @@ Chapter 4 topics covered since:
   already False" over unfolding; agreed (it's `¬False` that unfolds, not `False`).
 - Set 5 (the 11 ∃ identities from TPIL 4.4) added to `LeanPlay/Chap4.lean` as
   `sorry`s in `section exists_identities` with `open Classical` (2026-12-20).
-  None attempted yet. Session ended there.
+  2026-12-21: explained ∃-elim in depth (as a big Or.elim; handler
+  `∀ w, p w → b`; b can't mention w; b : Prop). User was confused about where
+  the `h` comes from when the ∃ is left of `→` (it's `fun h =>`), and about
+  `fun w hw =>` (curried two args: witness, evidence). Done: identities 1–5
+  (the fifth, `(∀ x, p x) ↔ ¬∃ x, ¬p x`, classical in ←). Their first try split
+  on `em (∀ x, p x)` and forgot `.elim`; fixed by intro'ing `x` first and
+  splitting on `em (p x)`. Remaining: identities 6–11.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
