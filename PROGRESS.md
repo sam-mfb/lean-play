@@ -316,6 +316,13 @@ Chapter 4 topics covered since:
   `fun w hw =>` (curried two args: witness, evidence). Done: identities 1–5
   (the fifth, `(∀ x, p x) ↔ ¬∃ x, ¬p x`, classical in ←). Their first try split
   on `em (∀ x, p x)` and forgot `.elim`; fixed by intro'ing `x` first and
-  splitting on `em (p x)`. Remaining: identities 6–11.
+  splitting on `em (p x)`.
+  Identity 6 `(∃ x, p x) ↔ ¬(∀ x, ¬p x)` done. ← direction: user asked where a
+  witness comes from (none; no `a : α`). Hint: split on the goal `∃ x, p x`
+  instead (opposite of identity 5: there intro x then split smaller; here no x,
+  split larger). First version used a second `em (p x)` to build `∀ x, ¬p x`;
+  removed it after challenge (build ¬ with `fun`; De Morgan lesson again). Lesson:
+  the core is constructive `¬¬∃`; one `em` turns it into `∃`.
+  Remaining: identities 7–11. Session ended 2026-12-21.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

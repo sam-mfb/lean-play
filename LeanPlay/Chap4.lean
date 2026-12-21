@@ -195,8 +195,49 @@ example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) :=
         (fun hr => hr.elim fun w (hw) => Exists.intro w (Or.inr hw))
     )
 
-example : (∀ x, p x) ↔ ¬ (∃ x, ¬ p x) := sorry
-example : (∃ x, p x) ↔ ¬ (∀ x, ¬ p x) := sorry
+example : (∀ x, p x) ↔ ¬ (∃ x, ¬ p x) := 
+  Iff.intro 
+    (fun ha: ∀ x, p x =>
+      (fun he: ∃ x, ¬ p x =>
+        (he.elim fun w hw => 
+          have hp := ha w
+          have hnp := hw
+          hnp hp
+        )
+      )
+    )
+    (fun hne: ¬( ∃ x, ¬ p x) =>
+      (fun x:α => 
+        (em (p x)).elim
+          (fun hpx => hpx)
+          (fun hnpx => absurd (Exists.intro x hnpx) hne )
+      )
+    )
+
+
+example : (∃ x, p x) ↔ ¬ (∀ x, ¬ p x) := 
+  Iff.intro 
+    (fun hex => 
+      (fun hax: ∀ x, ¬ p x =>
+        hex.elim (fun w hw =>
+          (hax w) hw
+        )
+      )
+    )
+    (fun hnax => 
+      (em (∃ x, p x)).elim
+      (fun he => he)
+      (fun hne => 
+        have hax: ∀ x, ¬ p x := 
+          (fun x =>
+            (fun hpx: p x =>
+              hne (Exists.intro x hpx)
+            )
+          )
+        absurd hax hnax
+      )
+    )
+
 example : (¬ ∃ x, p x) ↔ (∀ x, ¬ p x) := sorry
 example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := sorry
 
