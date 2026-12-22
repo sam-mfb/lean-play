@@ -323,6 +323,12 @@ Chapter 4 topics covered since:
   split larger). First version used a second `em (p x)` to build `∀ x, ¬p x`;
   removed it after challenge (build ¬ with `fun`; De Morgan lesson again). Lesson:
   the core is constructive `¬¬∃`; one `em` turns it into `∃`.
-  Remaining: identities 7–11. Session ended 2026-12-21.
+  2026-12-22: confirmed `Exists.elim e f : b` (f's type after both args; b can't
+  mention w). Identity 7 `(¬∃ x, p x) ↔ ∀ x, ¬p x` done (constructive). Identity
+  8 `(¬∀ x, p x) ↔ ∃ x, ¬p x` done; → needs classical twice (DNE on the ∃ and on
+  `p x`); unlike identity 6 the inner split is real because the `p x` branch
+  uses `p x` directly. Introduced `Classical.byContradiction : (¬p → False) → p`
+  (examples: `¬¬p → p`, converse contraposition); user rewrote with it and
+  dropped `absurd` (goal inside is already False). Remaining: identities 9–11.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

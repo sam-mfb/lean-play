@@ -238,8 +238,45 @@ example : (∃ x, p x) ↔ ¬ (∀ x, ¬ p x) :=
       )
     )
 
-example : (¬ ∃ x, p x) ↔ (∀ x, ¬ p x) := sorry
-example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := sorry
+example : (¬ ∃ x, p x) ↔ (∀ x, ¬ p x) := 
+  Iff.intro
+    (fun hne: ¬ ∃ x, p x => 
+      (fun x => 
+        (fun hpx: (p x) =>
+          hne (Exists.intro x hpx)
+        )
+      )
+    )
+    (fun hanp: ∀ x, ¬ p x => 
+      (fun hex: ∃ x, p x =>
+        hex.elim (fun w pw =>
+          have npw := hanp w
+          npw pw
+        )
+      )
+    )
+
+example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := 
+  Iff.intro
+    (fun hna: ¬ ∀ x, p x =>
+      byContradiction 
+      (fun hne: ¬ ∃ x, ¬ p x => 
+        have ha: ∀ x, p x := (fun x =>
+          byContradiction
+          (fun hnpx: ¬ p x => 
+            have he: ∃ x, ¬ p x := (Exists.intro x hnpx)
+            hne he
+          )
+        )
+        hna ha
+      )
+    )
+    (fun henp: ∃ x, ¬ p x =>
+      (fun ha: ∀ x, p x =>
+        henp.elim (fun w pw => pw (ha w) )
+      )
+    )
+
 
 example : (∀ x, p x → r) ↔ (∃ x, p x) → r := sorry
 example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
