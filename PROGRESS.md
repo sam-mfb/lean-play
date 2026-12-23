@@ -329,6 +329,13 @@ Chapter 4 topics covered since:
   `p x`); unlike identity 6 the inner split is real because the `p x` branch
   uses `p x` directly. Introduced `Classical.byContradiction : (¬p → False) → p`
   (examples: `¬¬p → p`, converse contraposition); user rewrote with it and
-  dropped `absurd` (goal inside is already False). Remaining: identities 9–11.
+  dropped `absurd` (goal inside is already False). 
+  2026-12-23: identity 9 `(∀ x, p x → r) ↔ ((∃ x, p x) → r)` done
+  (constructive). User asked whether the left side can hold with no `p x`; yes,
+  vacuously, and so does the right (∃ is the condition, not a claim). "Any
+  student complained → exam regraded" example used. First ← proof had an
+  unneeded `em (p x)`; user spotted the smell themselves (two proofs of `p x`)
+  and removed it. Noted the left side is the type of an `Exists.elim` handler.
+  Remaining: identities 10–11.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
