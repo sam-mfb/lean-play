@@ -336,6 +336,12 @@ Chapter 4 topics covered since:
   student complained → exam regraded" example used. First ← proof had an
   unneeded `em (p x)`; user spotted the smell themselves (two proofs of `p x`)
   and removed it. Noted the left side is the type of an `Exists.elim` handler.
-  Remaining: identities 10–11.
+  2026-12-24: identity 10 `(∃ x, p x → r) ↔ ((∀ x, p x) → r)` done; ← is
+  classical. Hint that worked: two ways to prove `p x → r` (have `r`, or refute
+  `p x`), both needed. User first applied byContradiction to the whole
+  `∀ x, p x` (too large, same slip as identity 5), then intro'd `x` first and
+  used `hne` twice with different witnesses. Removed redundant byContradictions
+  in both halves. Naming slip: `hx` for an element.
+  Remaining: identity 11.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

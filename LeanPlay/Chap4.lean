@@ -293,7 +293,27 @@ example : (∀ x, p x → r) ↔ (∃ x, p x) → r :=
       )
     )
 
-example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
+example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := 
+  Iff.intro
+    (fun h: ∃ x, p x → r => 
+      (fun ha: ∀ x, p x =>
+          h.elim (fun w pw =>
+            pw (ha w)
+          )
+        )
+      )
+    (fun h: (∀ x, p x) → r => 
+      byContradiction (fun hne: ¬ ∃ x, p x → r =>
+            have hax: ∀ x, p x := (fun x =>
+              byContradiction 
+                (fun hnpx => 
+                  have he: ∃ x, p x → r := Exists.intro x (fun hpx => absurd hpx hnpx)
+                  hne he
+                )
+            )
+        hne (Exists.intro a (fun _hpx: p a => h hax))
+      )
+    )
 
 example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
 
