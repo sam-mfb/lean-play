@@ -315,6 +315,27 @@ example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r :=
       )
     )
 
-example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
+example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := 
+  Iff.intro
+  (fun h: ∃ x, r → p x =>
+    (fun r =>
+      h.elim (fun w pw =>
+        Exists.intro w (pw r)
+      )
+    )
+  )
+  (fun h: r → ∃ x, p x =>
+    (em r).elim
+    (fun hr:r => 
+      have hepx := h hr
+      hepx.elim (fun w pw =>
+        Exists.intro w (fun _r:r => pw)
+      )
+    )
+    (fun hnr:¬r => 
+      Exists.intro a (fun hr: r => absurd hr hnr)
+    )
+  )
+
 
 end exists_identities

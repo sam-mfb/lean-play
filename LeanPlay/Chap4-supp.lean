@@ -53,5 +53,158 @@ example : ∃ p : Prop, p := Exists.intro (1 = 1) rfl
 example : ∃ p : Prop, ¬p := 
   Exists.intro False (fun q => q)
 
+-- ============================================================
+-- Reflexivity and substitution
+--   Eq.refl a : a = a       (rfl is the short form)
+--   Eq.subst  : a = b → p a → p b       (h ▸ hpa is the short form)
+-- ============================================================
 
+section equality
 
+variable (α : Type) (a b c : α)
+
+-- Both sides compute to the same thing
+
+example : (fun x : Nat => x * 2) 5 = 10 := sorry
+
+example (n : Nat) : (n, n + 1).2 = n + 1 := sorry
+
+-- Replace equals with equals. Prove the first one twice: with Eq.subst, then ▸.
+-- Use ▸ for the rest of this section. (Eq.subst often needs extra help from you,
+-- which is covered under "The implicit predicate" below.)
+
+example (p : α → Prop) (h : a = b) (hpa : p a) : p b := sorry
+
+example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := sorry
+
+-- Transitivity, without Eq.trans or calc
+
+example (h₁ : a = b) (h₂ : b = c) : a = c := sorry
+
+-- These two need substitution and reflexivity together.
+-- Do not use Eq.symm or congrArg: you are proving them here.
+
+example (f : α → Nat) (h : a = b) : f a = f b := sorry
+
+example (h : a = b) : b = a := sorry
+
+end equality
+
+-- ============================================================
+-- Calculational proofs
+-- For the steps you may use hypotheses, rfl, `by rw [...]`, and:
+--   Nat.add_comm a b    : a + b = b + a
+--   Nat.mul_comm a b    : a * b = b * a
+--   Nat.mul_add a b c   : a * (b + c) = a * b + a * c
+--   Nat.lt_succ_self a  : a < a + 1
+-- ============================================================
+
+section calculation
+
+variable (a b c d : Nat)
+
+-- The steps are given. Justify each one.
+
+example (h₁ : a = b + 1) (h₂ : b = c) : a = 1 + c :=
+  calc
+    a = b + 1 := sorry
+    _ = c + 1 := sorry
+    _ = 1 + c := sorry
+
+-- Write the whole calc yourself.
+
+example (h₁ : a = b) (h₂ : c = b) : a = c := sorry
+
+example : a * (b + c) = c * a + b * a := sorry
+
+-- Steps can mix =, ≤ and <.
+
+example (h₁ : a ≤ b) (h₂ : b = c) (h₃ : d = c + 1) : a < d := sorry
+
+-- A calc inside an ∃ proof
+
+example (h₁ : ∃ k, d * k = a) (h₂ : ∃ k, d * k = b) : ∃ k, d * k = a + b := sorry
+
+end calculation
+
+-- ============================================================
+-- The implicit predicate in Exists.intro
+--   Exists.intro : {p : α → Prop} → (w : α) → p w → ∃ x, p x
+-- You supply w and the evidence. Lean has to work out p.
+-- ============================================================
+
+section implicit_predicate
+
+variable (g : Nat → Nat → Nat)
+
+-- The book's four examples. ⟨0, hg⟩ proves all of them. Instead, spell out p:
+--   Exists.intro (p := fun x => ...) 0 hg
+
+example (hg : g 0 0 = 0) : ∃ x, g x x = x := sorry
+
+example (hg : g 0 0 = 0) : ∃ x, g x 0 = x := sorry
+
+example (hg : g 0 0 = 0) : ∃ x, g 0 0 = x := sorry
+
+example (hg : g 0 0 = 0) : ∃ x, g x x = 0 := sorry
+
+-- The book's list is not complete. State and prove another ∃ statement that
+-- follows from the same 0 and the same hg. How many are there in total?
+
+-- Here nothing says which ∃ statement is wanted. Predict what Lean will report,
+-- then uncomment the line.
+
+-- #check fun (hg : g 0 0 = 0) => Exists.intro 0 hg
+
+-- Eq.subst has the same kind of implicit predicate, called `motive`.
+-- One h and one hr prove all three. Spell out the motive each time:
+--   Eq.subst (motive := fun x => ...) h hr
+
+example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r b b := sorry
+
+example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r a b := sorry
+
+example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r b a := sorry
+
+-- You proved this one with ▸ above. Plain `Eq.subst h hf` fails, because Lean
+-- guesses the wrong motive. Supply the right one.
+
+example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := sorry
+
+end implicit_predicate
+
+-- ============================================================
+-- Unnamed hypotheses
+--   this           the most recent unnamed `have`
+--   by assumption  find a hypothesis whose type matches the goal
+--   ‹p›            find a hypothesis of type p  (type \f< and \f>)
+-- ============================================================
+
+section assumptions
+
+variable (p q s : Prop)
+
+-- Use `by assumption` for each half, without mentioning hp or hq.
+
+example (hp : p) (hq : q) : q ∧ p := sorry
+
+-- Leave every hypothesis unnamed (fun _ : p => ...) and use ‹ ›.
+
+example : p → q → p := sorry
+
+example : p → (p → q) → (q → s) → s := sorry
+
+-- Use unnamed `have`s and `this`.
+--   Nat.le_trans : a ≤ b → b ≤ c → a ≤ c
+
+example (f : Nat → Nat) (h : ∀ x, f x ≤ f (x + 1)) : f 0 ≤ f 3 := sorry
+
+-- Here two hypotheses have type Nat, so ‹Nat› has a choice. Exactly one of these
+-- is true. Predict which, prove it, and delete the other. Then: why does this
+-- ambiguity not matter when the type is a proposition?
+
+example : (fun _x _y : Nat => ‹Nat›) 1 2 = 1 := sorry
+
+example : (fun _x _y : Nat => ‹Nat›) 1 2 = 2 := sorry
+
+end assumptions

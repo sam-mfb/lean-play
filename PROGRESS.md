@@ -345,5 +345,13 @@ Chapter 4 topics covered since:
   2026-12-25: identity 11 `(∃ x, r → p x) ↔ (r → ∃ x, p x)` done unaided, with
   one necessary `em r` in ←. All chapter 4 exercises are finished. Naming slips
   noted: `fun r =>` shadowing the proposition `r`; `pw` for a proof of `r → p w`.
+- 2026-12-25: user asked for reinforcement on four chapter 4 topics: rfl and
+  substitution, `calc`, the implicit predicate in `Exists.intro` (the book's
+  `g 0 0 = 0` example, which they had read as being about implication), and
+  `assumption`/`‹p›`/`this`. Added 26 `sorry` exercises in four sections to
+  `LeanPlay/Chap4-supp.lean`; none attempted yet. One of the two `‹Nat›`
+  examples is false on purpose (`= 1`; Lean picks the most recent, so `= 2`).
+  Plain `Eq.subst` often fails to infer its motive, so most use `▸`; the motive
+  is practiced in the implicit-predicate section.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
