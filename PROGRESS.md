@@ -342,6 +342,8 @@ Chapter 4 topics covered since:
   `∀ x, p x` (too large, same slip as identity 5), then intro'd `x` first and
   used `hne` twice with different witnesses. Removed redundant byContradictions
   in both halves. Naming slip: `hx` for an element.
-  Remaining: identity 11.
+  2026-12-25: identity 11 `(∃ x, r → p x) ↔ (r → ∃ x, p x)` done unaided, with
+  one necessary `em r` in ←. All chapter 4 exercises are finished. Naming slips
+  noted: `fun r =>` shadowing the proposition `r`; `pw` for a proof of `r → p w`.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
