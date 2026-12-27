@@ -373,5 +373,12 @@ Chapter 4 topics covered since:
   user let Lean infer `p` and did not write it out, so that part is less tested.
   Listed 7 of the 8 possible ∃ statements (one was a duplicate; `g 0 x = x` is
   missing; told one is missing, not which). Next: unnamed hypotheses.
+- Supplementary section 4 (unnamed hypotheses) done 2026-12-27, which finishes
+  `LeanPlay/Chap4-supp.lean`; the 8th `g 0 0 = 0` statement and explicit `p`s are
+  done too. Taught: `(name := value)` uses the parameter name from the
+  definition; `‹s›` looks up a proof but does not build one (they had tried `‹s›`
+  with only `q → s` in scope); unnamed `have` and how `this` is replaced.
+  User explained unaided why `‹Nat›` picks the latest match and why ambiguity is
+  harmless for proofs (proof irrelevance). Chapter 4 is complete.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
