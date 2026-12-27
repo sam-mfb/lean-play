@@ -192,36 +192,48 @@ variable (g : Nat → Nat → Nat)
 -- The book's four examples. ⟨0, hg⟩ proves all of them. Instead, spell out p:
 --   Exists.intro (p := fun x => ...) 0 hg
 
-example (hg : g 0 0 = 0) : ∃ x, g x x = x := sorry
+example (hg : g 0 0 = 0) : ∃ x, g x x = x := Exists.intro (p := fun x=> g x x = x ) 0 hg 
 
-example (hg : g 0 0 = 0) : ∃ x, g x 0 = x := sorry
+example (hg : g 0 0 = 0) : ∃ x, g x 0 = x := Exists.intro (p := fun x => g x 0 = x ) 0 hg
 
-example (hg : g 0 0 = 0) : ∃ x, g 0 0 = x := sorry
+example (hg : g 0 0 = 0) : ∃ x, g 0 0 = x := Exists.intro (p := fun x => g 0 0 = x ) 0 hg
 
-example (hg : g 0 0 = 0) : ∃ x, g x x = 0 := sorry
+example (hg : g 0 0 = 0) : ∃ x, g x x = 0 := Exists.intro (p := fun x => g x x = 0 ) 0 hg
 
 -- The book's list is not complete. State and prove another ∃ statement that
 -- follows from the same 0 and the same hg. How many are there in total?
 
+example (hg: g 0 0 = 0) : ∃ x, g 0 x = x := Exists.intro 0 hg
+
+example (hg: g 0 0 = 0) : ∃ x, g 0 x = 0 := Exists.intro 0 hg
+
+example (hg: g 0 0 = 0) : ∃ x:Nat, g 0 0 = 0 := Exists.intro 0 hg
+
+example (hg: g 0 0 = 0) : ∃ x, g x 0 = 0 := Exists.intro 0 hg
+
 -- Here nothing says which ∃ statement is wanted. Predict what Lean will report,
 -- then uncomment the line.
 
--- #check fun (hg : g 0 0 = 0) => Exists.intro 0 hg
+#check fun (hg : g 0 0 = 0) => Exists.intro 0 hg
 
 -- Eq.subst has the same kind of implicit predicate, called `motive`.
 -- One h and one hr prove all three. Spell out the motive each time:
 --   Eq.subst (motive := fun x => ...) h hr
 
-example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r b b := sorry
+example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r b b :=
+  Eq.subst (motive := fun x => r x x) h hr
 
-example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r a b := sorry
+example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r a b := 
+  Eq.subst (motive := fun x => r a x) h hr
 
-example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r b a := sorry
+example (α : Type) (r : α → α → Prop) (a b : α) (h : a = b) (hr : r a a) : r b a := 
+  Eq.subst (motive := fun x => r x a) h hr
 
 -- You proved this one with ▸ above. Plain `Eq.subst h hf` fails, because Lean
 -- guesses the wrong motive. Supply the right one.
 
-example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := sorry
+example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := 
+  Eq.subst (motive := fun x => f x = 3) h hf
 
 end implicit_predicate
 
@@ -238,25 +250,37 @@ variable (p q s : Prop)
 
 -- Use `by assumption` for each half, without mentioning hp or hq.
 
-example (hp : p) (hq : q) : q ∧ p := sorry
+example (hp : p) (hq : q) : q ∧ p := ⟨ by assumption, by assumption ⟩ 
 
 -- Leave every hypothesis unnamed (fun _ : p => ...) and use ‹ ›.
 
-example : p → q → p := sorry
+example : p → q → p := (fun _ : p => fun _ : q => ‹p› )
 
-example : p → (p → q) → (q → s) → s := sorry
+example : p → (p → q) → (q → s) → s := 
+  (fun _ : p => 
+    (fun _ : p → q => 
+      (fun _ : q → s =>
+        ‹q → s› (‹p → q› ‹p›)
+      )
+    )
+  )
 
 -- Use unnamed `have`s and `this`.
 --   Nat.le_trans : a ≤ b → b ≤ c → a ≤ c
 
-example (f : Nat → Nat) (h : ∀ x, f x ≤ f (x + 1)) : f 0 ≤ f 3 := sorry
+example (f : Nat → Nat) (h : ∀ x, f x ≤ f (x + 1)) : f 0 ≤ f 3 := 
+  have : f 0 ≤ f 1 := h 0
+  have : f 0 ≤ f 2 := Nat.le_trans this (h 1)
+  Nat.le_trans this (h 2)
 
 -- Here two hypotheses have type Nat, so ‹Nat› has a choice. Exactly one of these
 -- is true. Predict which, prove it, and delete the other. Then: why does this
 -- ambiguity not matter when the type is a proposition?
 
-example : (fun _x _y : Nat => ‹Nat›) 1 2 = 1 := sorry
+-- Answer: Only the second one is true because assumptions go backwards till it finds one that matches? This doesn't matter for propositions because all proofs of a given proposition are equal, i.e., p:Prop, x y:p then x and y are qual. That's not true for other types.
 
-example : (fun _x _y : Nat => ‹Nat›) 1 2 = 2 := sorry
+-- example : (fun _x _y : Nat => ‹Nat›) 1 2 = 1 := rfl
+
+example : (fun _x _y : Nat => ‹Nat›) 1 2 = 2 := rfl
 
 end assumptions
