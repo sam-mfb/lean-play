@@ -360,5 +360,13 @@ Chapter 4 topics covered since:
   not `b`), missing parentheses in `Eq.subst h Eq.refl (f a)`, and `h ▸` left in
   front of `Eq.subst`. User said this section was very helpful. Next in the file:
   calc, implicit predicate, unnamed hypotheses.
+- Supplementary section 2 (`calc`) done 2026-12-27, including a `calc` inside a
+  double ∃-elim (setup and proof unaided). Taught: each `calc` line is its own
+  goal; `rw` = replace, then try `rfl`; `←` picks which side of the *equation* is
+  searched for, not a side of the goal; `_` and `..` for lemma arguments. Slips:
+  bare lemma where it needed arguments (`Nat.add_comm`), and a number instead of
+  a proof after `▸` (`h₂ ▸ (b + 1)`). User prefers terms over tactics for now and
+  likes looking for shorter versions. Next: implicit predicate, then unnamed
+  hypotheses.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
