@@ -353,5 +353,12 @@ Chapter 4 topics covered since:
   examples is false on purpose (`= 1`; Lean picks the most recent, so `= 2`).
   Plain `Eq.subst` often fails to infer its motive, so most use `▸`; the motive
   is practiced in the implicit-predicate section.
+- 2026-12-27: supplementary section 1 (rfl and substitution) done. Taught the
+  `motive`: replace the changing term in the goal with `x`; check it at both ends
+  of `h`; `x` must have the type of `h`'s two sides. Working backwards from the
+  goal to find the starting fact landed. Slips: motive `f a = x` (replaced `f b`,
+  not `b`), missing parentheses in `Eq.subst h Eq.refl (f a)`, and `h ▸` left in
+  front of `Eq.subst`. User said this section was very helpful. Next in the file:
+  calc, implicit predicate, unnamed hypotheses.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
