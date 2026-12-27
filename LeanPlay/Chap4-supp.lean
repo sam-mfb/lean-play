@@ -65,28 +65,35 @@ variable (α : Type) (a b c : α)
 
 -- Both sides compute to the same thing
 
-example : (fun x : Nat => x * 2) 5 = 10 := sorry
+example : (fun x : Nat => x * 2) 5 = 10 := rfl
 
-example (n : Nat) : (n, n + 1).2 = n + 1 := sorry
+example (n : Nat) : (n, n + 1).2 = n + 1 := rfl
 
 -- Replace equals with equals. Prove the first one twice: with Eq.subst, then ▸.
 -- Use ▸ for the rest of this section. (Eq.subst often needs extra help from you,
 -- which is covered under "The implicit predicate" below.)
 
-example (p : α → Prop) (h : a = b) (hpa : p a) : p b := sorry
+example (p : α → Prop) (h : a = b) (hpa : p a) : p b := Eq.subst h hpa
+example (p : α → Prop) (h : a = b) (hpa : p a) : p b := h ▸ hpa
 
-example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := sorry
+example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := Eq.subst (motive := fun x => f x = 3) h hf
+example (f : Nat → Nat) (m n : Nat) (h : m = n) (hf : f m = 3) : f n = 3 := h ▸ hf
 
 -- Transitivity, without Eq.trans or calc
 
-example (h₁ : a = b) (h₂ : b = c) : a = c := sorry
+example (h₁ : a = b) (h₂ : b = c) : a = c := Eq.subst h₂ h₁  
+example (h₁ : a = b) (h₂ : b = c) : a = c := h₂ ▸ h₁ 
+example (h₁ : a = b) (h₂ : b = c) : a = c := h₁.trans h₂ 
 
 -- These two need substitution and reflexivity together.
 -- Do not use Eq.symm or congrArg: you are proving them here.
 
-example (f : α → Nat) (h : a = b) : f a = f b := sorry
+example (f : α → Nat) (h : a = b) : f a = f b := Eq.subst (motive := fun x => f a = f x ) h (Eq.refl (f a) )
+example (f : α → Nat) (h : a = b) : f a = f b := h ▸ Eq.refl (f a) 
 
-example (h : a = b) : b = a := sorry
+example (h : a = b) : b = a := Eq.subst (motive := fun x => x = a) h (Eq.refl a)
+example (h : a = b) : b = a := h ▸ Eq.refl a
+example (h : a = b) : b = a := h ▸ rfl
 
 end equality
 
@@ -107,23 +114,68 @@ variable (a b c d : Nat)
 
 example (h₁ : a = b + 1) (h₂ : b = c) : a = 1 + c :=
   calc
-    a = b + 1 := sorry
-    _ = c + 1 := sorry
-    _ = 1 + c := sorry
+    a = b + 1 := h₁ 
+    --_ = c + 1 := h₂ ▸ Eq.refl (b + 1)
+    _ = c + 1 := by rw [h₂] 
+    _ = 1 + c := Nat.add_comm c 1
 
 -- Write the whole calc yourself.
 
-example (h₁ : a = b) (h₂ : c = b) : a = c := sorry
+example (h₁ : a = b) (h₂ : c = b) : a = c := 
+  calc
+    a = b := h₁ 
+    --_ = c := Eq.symm h₂ 
+    _ = c := by rw [h₂] 
 
-example : a * (b + c) = c * a + b * a := sorry
+example : a * (b + c) = c * a + b * a := 
+  calc a * (b + c)
+  _ = a * b + a * c := Nat.mul_add a b c
+  _ = b * a + a * c := Nat.mul_comm b a ▸ rfl
+  _ = b * a + c * a := Nat.mul_comm c a ▸ rfl
+  _ = c * a + b * a := Nat.add_comm (b * a) (c * a)
+
+example : a * (b + c) = c * a + b * a := 
+  calc a * (b + c)
+  _ = (b + c) * a := Nat.mul_comm a (b + c) 
+  _ = b * a + c * a := Nat.add_mul b c a
+  _ = c * a + b *a := Nat.add_comm (b * a) (c * a)
+
+example : a * (b + c) = c * a + b * a := 
+  calc a * (b + c)
+  _ = (b + c) * a := Nat.mul_comm _ _
+  _ = b * a + c * a := Nat.add_mul _ _ _
+  _ = c * a + b *a := Nat.add_comm _ _
+
+example : a * (b + c) = c * a + b * a := 
+  calc a * (b + c)
+  _ = (b + c) * a := Nat.mul_comm ..
+  _ = b * a + c * a := Nat.add_mul ..
+  _ = c * a + b *a := Nat.add_comm ..
 
 -- Steps can mix =, ≤ and <.
 
-example (h₁ : a ≤ b) (h₂ : b = c) (h₃ : d = c + 1) : a < d := sorry
+example (h₁ : a ≤ b) (h₂ : b = c) (h₃ : d = c + 1) : a < d := 
+  calc a
+  _ ≤ b := h₁
+  _ = c := h₂ 
+  _ < c + 1 := Nat.lt_succ_self c
+  _ = d := Eq.symm h₃
+
 
 -- A calc inside an ∃ proof
 
-example (h₁ : ∃ k, d * k = a) (h₂ : ∃ k, d * k = b) : ∃ k, d * k = a + b := sorry
+example (h₁ : ∃ k, d * k = a) (h₂ : ∃ k, d * k = b) : ∃ k, d * k = a + b := 
+  h₁.elim (fun k₁ pdka =>
+    h₂.elim (fun k₂ pdkb =>
+     Exists.intro (k₁ + k₂) (
+     calc d * (k₁ + k₂)
+     _ = d * k₁ + d * k₂ := Nat.mul_add ..
+     _ = a + d * k₂ := pdka ▸ rfl
+     _ = a + b := pdkb ▸ rfl
+     )
+    )
+  )
+
 
 end calculation
 
