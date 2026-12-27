@@ -368,5 +368,10 @@ Chapter 4 topics covered since:
   a proof after `▸` (`h₂ ▸ (b + 1)`). User prefers terms over tactics for now and
   likes looking for shorter versions. Next: implicit predicate, then unnamed
   hypotheses.
+- Supplementary section 3 (implicit predicate) done 2026-12-27: all motives
+  spelled out correctly and unaided. For the first four `g 0 0 = 0` examples the
+  user let Lean infer `p` and did not write it out, so that part is less tested.
+  Listed 7 of the 8 possible ∃ statements (one was a duplicate; `g 0 x = x` is
+  missing; told one is missing, not which). Next: unnamed hypotheses.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
