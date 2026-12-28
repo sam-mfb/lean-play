@@ -380,5 +380,15 @@ Chapter 4 topics covered since:
   with only `q → s` in scope); unnamed `have` and how `this` is replaced.
   User explained unaided why `‹Nat›` picks the latest match and why ambiguity is
   harmless for proofs (proof irrelevance). Chapter 4 is complete.
+- 2026-12-28: explained `def` vs `theorem` vs `variable` (a `def` names a value of
+  any type; a `theorem` names a proof), and `let` as both a local `def` and a
+  pattern match (`let` keeps the value, `have` only the type). Explained
+  multi-case `match`; user worked out that a constructor left of `=>` is a
+  pattern, and that `⟨ ⟩` there is the anonymous constructor.
+  Added two more sections to `LeanPlay/Chap4-supp.lean`: patterns (10, all done)
+  and `byCases` (6, none attempted; the last is the drinker paradox). Slips:
+  `Eq.subst h ..` (`..` can't supply a missing proof; wrong motive again),
+  `⟨w wy, h⟩` without a comma, and `Eq.refl` given two arguments. Shown:
+  apply `▸` to a lemma directly instead of to `rfl` steps in a `calc`.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".

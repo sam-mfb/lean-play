@@ -284,3 +284,138 @@ example (f : Nat → Nat) (h : ∀ x, f x ≤ f (x + 1)) : f 0 ≤ f 3 :=
 example : (fun _x _y : Nat => ‹Nat›) 1 2 = 2 := rfl
 
 end assumptions
+
+-- ============================================================
+-- Taking things apart with let, match and fun
+--
+--   let ⟨w, hw⟩ := h              one constructor (∃, ∧): name the pieces
+--   body
+--
+--   match h with                  any number of constructors, one line for each
+--   | Or.inl hp => ...
+--   | Or.inr hq => ...
+--
+--   fun ⟨w, hw⟩ => ...            take the argument apart as it arrives
+--
+-- Do not use .elim, .left or .right in this section.
+-- ============================================================
+
+section patterns
+
+variable (α : Type) (p q : α → Prop) (s t : Prop)
+
+-- let
+
+example (h : s ∧ t) : t ∧ s := 
+  let ⟨s, t⟩ := h
+  ⟨t, s⟩ 
+
+example (h : ∃ x, p x ∧ q x) : ∃ x, q x ∧ p x := 
+  let ⟨w, ⟨pw, qw⟩ ⟩ := h
+  ⟨w, ⟨qw, pw⟩⟩ 
+
+-- The same statement again, with match
+
+example (h : ∃ x, p x ∧ q x) : ∃ x, q x ∧ p x := 
+  match h with 
+  | ⟨w, ⟨pw, qw⟩⟩ => ⟨w, ⟨qw, pw⟩⟩ 
+
+-- match with two cases
+
+example (h : s ∨ t) : t ∨ s := 
+  match h with 
+  | Or.inl hs => Or.inr hs
+  | Or.inr ht => Or.inl ht
+
+-- fun with a pattern (you proved this one before with .elim)
+
+example : (∃ x, p x) → ¬ (∀ x, ¬ p x) := 
+  (fun ⟨w, pw⟩ => (fun h => h w pw) )
+
+-- You proved these two before with nested .elims. Patterns can be nested, so
+-- each one needs only a single match.
+
+example (h : ∃ x, p x ∨ q x) : (∃ x, p x) ∨ (∃ x, q x) := 
+  match h with
+  | ⟨ w, Or.inl pw⟩ => Or.inl ⟨w, pw⟩ 
+  | ⟨ w, Or.inr qw⟩ => Or.inr ⟨w, qw⟩
+
+example (h : (∃ x, p x) ∨ (∃ x, q x)) : ∃ x, p x ∨ q x := 
+  match h with
+  | Or.inl ⟨w, pw⟩ => ⟨w, Or.inl pw⟩ 
+  | Or.inr ⟨w, qw⟩ => ⟨w, Or.inr qw⟩ 
+
+-- The divisibility proof again, with let instead of nested .elims
+
+example (a b d : Nat) (h₁ : ∃ k, d * k = a) (h₂ : ∃ k, d * k = b) :
+    ∃ k, d * k = a + b := 
+  let ⟨j, pdja⟩ := h₁ 
+  let ⟨k, pdkb⟩ := h₂ 
+  let jk := j + k
+  ⟨ jk, calc d * jk
+    _ = d * j + d * k := Nat.mul_add ..
+    _ = a + d * k := pdja ▸ rfl
+    _ = a + b := pdkb ▸ rfl
+  ⟩ 
+
+example (a b d : Nat) (h₁ : ∃ k, d * k = a) (h₂ : ∃ k, d * k = b) :
+    ∃ k, d * k = a + b := 
+  let ⟨j, pdja⟩ := h₁ 
+  let ⟨k, pdkb⟩ := h₂ 
+  ⟨ j + k, by rw [Nat.mul_add, pdja, pdkb]⟩ 
+
+-- Here you have to use h₂ before you can get anything out of h₁
+
+example (r : α → α → Prop) (h₁ : ∀ x, p x → ∃ y, r x y) (h₂ : ∃ x, p x) :
+    ∃ x y, r x y := 
+  let ⟨w, pw⟩ := h₂ 
+  let ⟨wy, pwy ⟩ := h₁ w pw 
+  ⟨ w, wy, pwy ⟩ 
+
+-- let as a local def: name the witness first, then use the name
+
+example : ∃ f : Nat → Nat, ∀ n, f (f n) = n + 4 := 
+  let wf := (fun x => x + 2)
+  ⟨ wf, (fun _ => rfl) ⟩ 
+
+end patterns
+
+-- ============================================================
+-- byCases
+--   Classical.byCases : (p → q) → (¬p → q) → q
+--
+-- It replaces (em p).elim. You never pass p itself: Lean reads it from the
+-- types of the two functions, so annotate them.
+--
+--   byCases
+--     (fun hp : p => ...)
+--     (fun hnp : ¬p => ...)
+-- ============================================================
+
+section by_cases
+
+open Classical
+
+variable (α : Type) (p : α → Prop) (r s t : Prop)
+
+-- You have proved the first five before with em. Each needs one split.
+
+example (h : s → t) : ¬s ∨ t := sorry
+
+example (h : ¬(s ∧ t)) : ¬s ∨ ¬t := sorry
+
+example (h : (s → t) → s) : s := sorry
+
+example (h : ∀ x, p x ∨ r) : (∀ x, p x) ∨ r := sorry
+
+-- Use let for the ∃ this time.
+
+example (a : α) (h : r → ∃ x, p x) : ∃ x, r → p x := sorry
+
+-- New, and harder. It is known as the drinker paradox: in any bar that isn't
+-- empty, there is someone such that, if they are drinking, everyone is drinking.
+-- You may want byContradiction as well as byCases.
+
+example (a : α) : ∃ x, (p x → ∀ y, p y) := sorry
+
+end by_cases
