@@ -400,22 +400,70 @@ variable (α : Type) (p : α → Prop) (r s t : Prop)
 
 -- You have proved the first five before with em. Each needs one split.
 
-example (h : s → t) : ¬s ∨ t := sorry
+example (h : s → t) : ¬s ∨ t := 
+  byCases
+    (fun hs:s => Or.inr (h hs))
+    (fun hns:¬s => Or.inl hns)
 
-example (h : ¬(s ∧ t)) : ¬s ∨ ¬t := sorry
+example (h : ¬(s ∧ t)) : ¬s ∨ ¬t := 
+  byCases
+    (fun hs: s => 
+      Or.inr (fun ht: t =>
+        h ⟨ hs, ht ⟩ 
+      )
+    )
+    (fun hns: ¬s => Or.inl hns)
 
-example (h : (s → t) → s) : s := sorry
+example (h : (s → t) → s) : s := 
+  byContradiction (fun hns: ¬s =>
+    have hst: s → t := (fun hs => absurd hs hns)
+    hns (h hst)
+  )
 
-example (h : ∀ x, p x ∨ r) : (∀ x, p x) ∨ r := sorry
+example (h : ∀ x, p x ∨ r) : (∀ x, p x) ∨ r := 
+  byCases
+    (fun hr: r => Or.inr hr)
+    (fun hnr: ¬r => Or.inl
+      (fun x => 
+        match h x with
+        | Or.inr hr => (absurd hr hnr)
+        | Or.inl hpx => hpx
+      )
+    )
 
 -- Use let for the ∃ this time.
 
-example (a : α) (h : r → ∃ x, p x) : ∃ x, r → p x := sorry
+example (a : α) (h : r → ∃ x, p x) : ∃ x, r → p x := 
+  byCases 
+    (fun hr: r => 
+      let ⟨w, pw⟩ := h hr 
+      ⟨w, fun _ => pw⟩
+    )
+    (fun hnr: ¬r => 
+      ⟨ a, (fun hr: r => absurd hr hnr) ⟩ 
+    )
 
 -- New, and harder. It is known as the drinker paradox: in any bar that isn't
 -- empty, there is someone such that, if they are drinking, everyone is drinking.
 -- You may want byContradiction as well as byCases.
 
-example (a : α) : ∃ x, (p x → ∀ y, p y) := sorry
+example (a : α) : ∃ x, (p x → ∀ y, p y) := 
+  byCases
+    (fun allDrinking: ∀ y:α, p y => 
+      Exists.intro a (fun ha => allDrinking)
+    )
+    (fun notAllDrinking: ¬ (∀ y:α, p y) => 
+      have someNonDrinker: ∃ x, ¬ p x := byContradiction
+        (fun noNonDrinker: ¬ ∃ x, ¬ p x => 
+          have allDrinking: ∀ y:α, p y := (fun y =>
+            byContradiction (fun nonDrinker: ¬ p y =>
+              noNonDrinker ⟨y, nonDrinker⟩ 
+            )
+          )
+          notAllDrinking allDrinking
+        )
+      let ⟨ patron, notDrinking ⟩ := someNonDrinker
+      Exists.intro patron (fun hpx: p patron => absurd hpx notDrinking)
+    )
 
 end by_cases

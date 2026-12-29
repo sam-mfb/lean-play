@@ -396,6 +396,8 @@ Chapter 4 topics covered since:
   splitting on "is everyone drinking?" first, so the witness depends on the case;
   then finished alone, with good descriptive names. De Morgan again used two
   splits where one is enough (same as chapter 3), and Peirce split on `s → t`
-  rather than `s`; both raised as challenges.
+  rather than `s`; both raised as challenges and both done (De Morgan with one
+  split, Peirce with a single `byContradiction`). On Peirce the user rightly
+  objected that splitting on `s` is just `byContradiction`.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
