@@ -390,5 +390,12 @@ Chapter 4 topics covered since:
   `Eq.subst h ..` (`..` can't supply a missing proof; wrong motive again),
   `⟨w wy, h⟩` without a comma, and `Eq.refl` given two arguments. Shown:
   apply `▸` to a lemma directly instead of to `rfl` steps in a `calc`.
+- 2026-12-29: `byCases` section done, so all of `LeanPlay/Chap4-supp.lean` is
+  finished. Drinker paradox: user first pictured a recursion that eliminates
+  people one by one, and committed to witness `a` before splitting. Unstuck by
+  splitting on "is everyone drinking?" first, so the witness depends on the case;
+  then finished alone, with good descriptive names. De Morgan again used two
+  splits where one is enough (same as chapter 3), and Peirce split on `s → t`
+  rather than `s`; both raised as challenges.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
