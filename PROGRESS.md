@@ -399,5 +399,11 @@ Chapter 4 topics covered since:
   rather than `s`; both raised as challenges and both done (De Morgan with one
   split, Peirce with a single `byContradiction`). On Peirce the user rightly
   objected that splitting on `s` is just `byContradiction`.
+- 2026-12-30: started chapter 5 (Tactics). Explained `exact` vs `apply` (`exact`
+  reads the term knowing the goal; the `g 0 0 = 0` example works with `exact` and
+  fails with `apply`), bullets vs `case`, indentation, and `intro` with
+  alternatives. Added 34 `sorry` exercises on 5.1-5.2 tactics in
+  `LeanPlay/Chap5-supp.lean`, in order of difficulty; `rename_i` and `unhygienic`
+  are last at the user's request. No `cases`/`constructor` yet (those are 5.3).
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
