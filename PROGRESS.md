@@ -405,11 +405,14 @@ Chapter 4 topics covered since:
   alternatives. Added 34 `sorry` exercises on 5.1-5.2 tactics in
   `LeanPlay/Chap5-supp.lean`, in order of difficulty; `rename_i` and `unhygienic`
   are last at the user's request. No `cases`/`constructor` yet (those are 5.3).
-  Done so far: parts 1 and 2 (all correct; next is part 3). Confusion cleared up: after `intro p`,
+  Done so far: parts 1 to 3 (all correct; next is part 4). Confusion cleared up: after `intro p`,
   `p` names the *proof* (shadowing the proposition); `exact` takes a term, never a
   type. User asked how to make `apply` steps readable: `show` to state the goal,
   `have` to work forwards. They connected tactics to functional programming
   themselves; the third exercise is function composition, and the same tactics
   build it for `Type`. Discussed application vs beta reduction.
+  Part 3 sticking points: indenting a bullet past the `apply` above it (Lean reads
+  it as an argument); `case x => tac` on one line sets the block's column at `tac`,
+  so the next line shows no goals. Did the last iff proof with no bullets.
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
