@@ -68,25 +68,53 @@ example (hp : p) : p ∨ q := by
 -- ============================================================
 
 example (hp : p) (hq : q) : p ∧ q := by
-  sorry
+  apply And.intro
+  case left => exact hp
+  case right => exact hq
 
 -- Bullets inside bullets
 
 example (hp : p) (hq : q) (hr : r) : (p ∧ q) ∧ r := by
-  sorry
+  apply And.intro
+  · apply And.intro
+    · exact hp
+    · exact hq
+  · exact hr
 
 -- The same statement with case. Solve the right side first.
 
 example (hp : p) (hq : q) (hr : r) : (p ∧ q) ∧ r := by
-  sorry
+  apply And.intro
+  case right => exact hr
+  case left => 
+    apply And.intro
+    case right => exact hq
+    case left => exact hp
 
 -- Or.elim is a function like any other. How many goals does applying it leave?
 
 example : (p → r) → (q → r) → p ∨ q → r := by
-  sorry
+  intro hpr hqr hpq
+  apply Or.elim hpq
+  case right =>
+    intro hq
+    apply hqr hq
+  case left =>
+    intro hp
+    apply hpr hp
+
 
 example : p ∧ q ↔ q ∧ p := by
-  sorry
+  apply Iff.intro
+  · intro h₁ 
+    apply And.intro
+    · exact h₁.right
+    · exact h₁.left
+  · intro h₂
+    apply And.intro
+    · exact h₂.right
+    · exact h₂.left
+
 
 -- ============================================================
 -- 4. intro with patterns
@@ -96,16 +124,33 @@ example : p ∧ q ↔ q ∧ p := by
 -- ============================================================
 
 example : p ∧ q → q ∧ p := by
-  sorry
+  intro ⟨hp, hq⟩ 
+  apply And.intro
+  · exact hq
+  · exact hp
 
 example : (∃ x, P x ∧ Q x) → ∃ x, Q x := by
-  sorry
+  intro ⟨ w, ⟨hpw, hqw⟩⟩ 
+  apply Exists.intro w
+  exact hqw
 
 example : p ∨ q → q ∨ p := by
-  sorry
+  intro
+  | Or.inl hp => exact Or.inr hp
+  | Or.inr hq => exact Or.inl hq
 
 example : (p ∨ q) ∧ r → (p ∧ r) ∨ (q ∧ r) := by
-  sorry
+  intro
+  | ⟨Or.inl hp, hr⟩ => 
+    apply Or.inl
+    apply And.intro
+    · exact hp
+    · exact hr
+  | ⟨Or.inr hq, hr⟩ => 
+    apply Or.inr
+    apply And.intro
+    · exact hq
+    · exact hr
 
 -- ============================================================
 -- 5. assumption, intros, repeat and rfl
@@ -116,27 +161,99 @@ example : (p ∨ q) ∧ r → (p ∧ r) ∨ (q ∧ r) := by
 -- ============================================================
 
 example (n : Nat) : (fun x => x + 1) n = n + 1 := by
-  sorry
+  rfl
 
 example : ∀ n : Nat, n + 0 = n := by
-  sorry
+  intro n
+  rfl
 
 -- From here to the end of this part, start with intros and never use exact.
 
 example : p → q → p := by
-  sorry
+  intros
+  assumption
 
 -- End this one with repeat.
 
 example : p → q → r → p ∧ q ∧ r := by
-  sorry
+  intros
+  repeat
+  apply And.intro
+  repeat assumption
 
 -- Nat.le_trans : a ≤ b → b ≤ c → a ≤ c
 -- After apply Nat.le_trans, the infoview shows a ?m. What does it stand for, and
 -- what decides its value?
 
 example (a b c d : Nat) : a ≤ b → b ≤ c → c ≤ d → a ≤ d := by
-  sorry
+  intros
+  repeat
+  apply Nat.le_trans
+  repeat assumption
+
+-- More practice. As above: use intros or intro, and never use exact.
+
+example : q → p ∨ (q ∨ r) := by
+  intros
+  apply Or.inr
+  apply Or.inl
+  assumption
+
+example : p → q → r → (r ∧ p) ∧ q := by
+  intros
+  apply And.intro
+  · apply And.intro
+    · assumption
+    · assumption
+  · assumption
+
+-- Nat.add_le_add : a ≤ b → c ≤ d → a + c ≤ b + d
+
+example (a b c d : Nat) : a ≤ b → c ≤ d → a + c ≤ b + d := by
+  intros
+  apply Nat.add_le_add 
+  · assumption
+  · assumption
+
+example (a b c d : Nat) : a ≤ b → c ≤ d → a + c ≤ b + d := by
+  apply Nat.add_le_add 
+
+-- Eq.trans : a = b → b = c → a = c
+-- Eq.symm  : a = b → b = a
+
+example (a b c : Nat) : a = b → c = b → a = c := by
+  intros
+  apply Eq.trans
+  · assumption
+  · apply Eq.symm 
+    assumption
+
+-- Try intros and then assumption. It fails. Look at the goal to see why, then
+-- fix it by changing only the first line.
+
+example : (p → q) → r → (p → q) := by
+  intro _ _
+  assumption
+
+-- intros also accepts names, with _ for any you don't need: intros _ _ h
+-- Name only the hypothesis you have to mention.
+
+example : p → r → (p → q) → q ∧ r := by
+  intros _ _ h
+  apply And.intro
+  · apply h 
+    assumption
+  · assumption
+  
+
+-- Start this one as you did the last ≤ proof, one step at a time. What does
+-- assumption choose for ?m, and why does that leave you stuck?
+
+example (a b c d : Nat) : a ≤ b → a ≤ c → b ≤ d → a ≤ d := by
+  -- needed because otherwise assumption chooses a le c f
+  intro h _ _
+  apply Nat.le_trans h
+  assumption
 
 -- ============================================================
 -- 6. revert and generalize
@@ -148,23 +265,27 @@ example (a b c d : Nat) : a ≤ b → b ≤ c → c ≤ d → a ≤ d := by
 -- Two tactics: revert, then exact with a single name.
 
 example (hpq : p → q) (hp : p) : q := by
-  sorry
+  revert hp
+  exact hpq
 
 -- Two tactics again. Revert only x, and see what goes with it.
 
 example (h : ∀ y, P y → Q y) (x : α) (hx : P x) : Q x := by
-  sorry
+  revert x
+  exact h
 
 -- The details of the number don't matter here. Get rid of them.
 
 example (S : Nat → Prop) (h : ∀ n, S n) : S (12 * 34 + 56) := by
-  sorry
+  generalize (12 * 34 + 56) = x
+  apply h x
 
 -- Start with generalize 3 = x and look at the goal. Why are you stuck? Then
 -- start again with the form that remembers, and finish with rw.
 
 example : 3 + 4 = 7 := by
-  sorry
+  generalize h : 3 = x
+  rw [← h]
 
 -- ============================================================
 -- 7. Everything together
@@ -173,13 +294,57 @@ example : 3 + 4 = 7 := by
 -- ============================================================
 
 example : (p → q → r) ↔ (p ∧ q → r) := by
-  sorry
+  apply Iff.intro
+  · intro h
+    intro hpq
+    apply h 
+    exact hpq.left
+    exact hpq.right
+  · intro h
+    intros 
+    apply h 
+    apply And.intro
+    repeat assumption
 
 example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) := by
-  sorry
+  apply Iff.intro
+  · intro h
+    apply And.intro
+    · intro hp
+      apply h
+      apply Or.inl
+      assumption
+    · intro hq
+      apply h
+      apply Or.inr
+      assumption
+  · intro h
+    intro 
+    | Or.inl hp => 
+      apply h.left 
+      assumption
+    | Or.inr hq => 
+      apply h.right
+      assumption
 
 example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
-  sorry
+  apply Iff.intro
+  · intro hnpq
+    apply And.intro
+    · intro hp
+      apply hnpq
+      exact Or.inl hp
+    · intro hq
+      apply hnpq
+      exact Or.inr hq
+  · intro hnpnq
+    intro 
+    | Or.inl hp => 
+      apply hnpnq.left
+      assumption
+    | Or.inr hp =>
+      apply hnpnq.right
+      assumption
 
 example : (∃ x, P x ∨ Q x) ↔ (∃ x, P x) ∨ (∃ x, Q x) := by
   sorry
