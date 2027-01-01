@@ -420,6 +420,6 @@ Chapter 4 topics covered since:
   and `assumption` and asked for more; added 7 "More practice" drills at the end of
   part 5; all done and correct, and they found them helpful. Part 6 done too: needed help
   with why `generalize` loses information, when it is useful at all, and the
-  direction of `rw` (`rw [← h]`). Part 7 started.
+  direction of `rw` (`rw [← h]`). Part 7: first several done, unaided (check file for the first `sorry`).
 - User's recurring slips: universe off-by-one (`Type : Type 1`, not `Type 2`;
   `List α : Type`), "qualifier/classifier" for "quantifier".
